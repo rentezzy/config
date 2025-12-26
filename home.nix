@@ -26,6 +26,11 @@
 
     # Nix
     nixfmt-rfc-style
+
+    # Kubernetes
+    kubectl
+    (pkgs.wrapHelm pkgs.kubernetes-helm { plugins = [ pkgs.kubernetes-helmPlugins.helm-secrets ]; })
+    sops
   ];
 
   programs.home-manager.enable = true;
@@ -46,6 +51,7 @@
       ];
       theme = "robbyrussell";
     };
+
   };
 
   programs.git = {
@@ -85,6 +91,7 @@
 
       cursor-style = "block";
       cursor-style-blink = true;
+      shell-integration-features = "no-cursor";
     };
   };
 
@@ -94,6 +101,11 @@
     clock24 = true;
     keyMode = "vi";
     mouse = true;
+    newSession = true;
+
+    extraConfig = ''
+      set -as terminal-overrides ',*:Ss=\E[%p1%d q'
+    '';
   };
 
   programs.btop = {
@@ -107,17 +119,33 @@
       tools = {
         node = "lts";
         pnpm = "latest";
-        python = "latest";
+        python = "3.11.9";
+        uv = "latest";
+        go = "latest";
       };
 
       settings = {
+        experimental = true;
         idiomatic_version_file_enable_tools = [ "node" ];
+        python.uv_venv_auto = true;
       };
     };
   };
 
   programs.bun = {
     enable = true;
+  };
+
+
+  programs.claude-code = {
+    enable = true;
+
+    mcpServers = {
+      figma = {
+        type = "http";
+        url = "https://mcp.figma.com/mcp";
+      };
+    };
   };
 
   programs.aerospace = import ./aerospace/aerospace.nix { pkgs = pkgs; };

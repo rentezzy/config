@@ -7,6 +7,9 @@
   "[nix]" = {
     "editor.defaultFormatter" = "jnoortheen.nix-ide";
   };
+  "[go]" = {
+    "editor.defaultFormatter" = "golang.go";
+  };
   "[dockerfile]" = {
     "editor.defaultFormatter" = "ms-azuretools.vscode-containers";
   };

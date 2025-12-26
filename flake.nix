@@ -68,6 +68,13 @@
             brews = [
               "gh"
               "gnupg"
+              "ffmpeg"
+              "ncdu"
+              "mole"
+            ];
+
+            taps = [
+              "tw93/tap"
             ];
 
             casks = [

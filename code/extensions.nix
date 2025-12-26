@@ -1,5 +1,6 @@
 { pkgs }:
-with pkgs.vscode-marketplace; [
+with pkgs.vscode-marketplace;
+[
   # JS
   jnoortheen.nix-ide
   bradlc.vscode-tailwindcss
@@ -15,10 +16,19 @@ with pkgs.vscode-marketplace; [
   # Elixir
   # jakebecker.elixir-ls
 
+  # Python
+  ms-python.vscode-pylance
+  ms-python.debugpy
+  ms-python.python
+
+  # ms-toolsai.jupyter-renderers
+  # ms-toolsai.vscode-jupyter-slideshow
+  # ms-toolsai.jupyter-keymap
+  # ms-toolsai.vscode-jupyter-cell-tags
+
   # GraphQL
   graphql.vscode-graphql
   graphql.vscode-graphql-syntax
-
 
   # SVG
   jock.svg
@@ -28,7 +38,7 @@ with pkgs.vscode-marketplace; [
   vmware.vscode-manifest-yaml
   davidanson.vscode-markdownlint
   remcohaszing.schemastore
-  
+
   # Docker
   ms-azuretools.vscode-containers
 
