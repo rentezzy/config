@@ -133,7 +133,7 @@ in {
   enable = true;
   launchd.enable = true;
 
-  userSettings = {
+  settings = {
     start-at-login = false;
 
     on-focused-monitor-changed = [ "move-mouse monitor-lazy-center" ];
