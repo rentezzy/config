@@ -69,15 +69,39 @@ let
 
   # Service mode bindings (no inheritance from main)
   serviceBindings = {
-    esc = [ "reload-config" "mode main" ];
-    r = [ "flatten-workspace-tree" "mode main" ];
-    f = [ "layout floating tiling" "mode main" ];
-    backspace = [ "close-all-windows-but-current" "mode main" ];
+    esc = [
+      "reload-config"
+      "mode main"
+    ];
+    r = [
+      "flatten-workspace-tree"
+      "mode main"
+    ];
+    f = [
+      "layout floating tiling"
+      "mode main"
+    ];
+    backspace = [
+      "close-all-windows-but-current"
+      "mode main"
+    ];
 
-    alt-shift-h = [ "join-with left" "mode main" ];
-    alt-shift-j = [ "join-with down" "mode main" ];
-    alt-shift-k = [ "join-with up" "mode main" ];
-    alt-shift-l = [ "join-with right" "mode main" ];
+    alt-shift-h = [
+      "join-with left"
+      "mode main"
+    ];
+    alt-shift-j = [
+      "join-with down"
+      "mode main"
+    ];
+    alt-shift-k = [
+      "join-with up"
+      "mode main"
+    ];
+    alt-shift-l = [
+      "join-with right"
+      "mode main"
+    ];
   };
 
   # Work/study overrides that replace overlapping main bindings
@@ -129,36 +153,37 @@ let
 
   workBindings = mainBindings // workOverrides;
   studyBindings = mainBindings // studyOverrides;
-in {
-  enable = true;
-  launchd.enable = true;
+in
+{
+  programs.aerospace = {
+    enable = true;
+    launchd.enable = true;
 
-  settings = {
-    start-at-login = false;
+    settings = {
+      start-at-login = false;
 
-    on-focused-monitor-changed = [ "move-mouse monitor-lazy-center" ];
-    automatically-unhide-macos-hidden-apps = true;
+      on-focused-monitor-changed = [ "move-mouse monitor-lazy-center" ];
+      automatically-unhide-macos-hidden-apps = true;
 
-    gaps = {
-      inner = {
-        horizontal = 10;
-        vertical = 10;
+      gaps = {
+        inner = {
+          horizontal = 10;
+          vertical = 10;
+        };
+        outer = {
+          left = 8;
+          bottom = 8;
+          top = 8;
+          right = 8;
+        };
       };
-      outer = {
-        left = 8;
-        bottom = 8;
-        top = 8;
-        right = 8;
-      };
-    };
 
-    mode = {
-      main.binding = mainBindings;
-      service.binding = serviceBindings;
-      work.binding = workBindings;
-      study.binding = studyBindings;
+      mode = {
+        main.binding = mainBindings;
+        service.binding = serviceBindings;
+        work.binding = workBindings;
+        study.binding = studyBindings;
+      };
     };
   };
 }
-
-

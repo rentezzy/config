@@ -35,26 +35,17 @@
 
   programs.home-manager.enable = true;
 
-  programs.btop.enable = true;
-
-  programs.zsh = import ./programs/zsh.nix { pkgs = pkgs; };
-
-  programs.git = import ./programs/git.nix { pkgs = pkgs; };
-
-  programs.chromium = import ./programs/chromium.nix { pkgs = pkgs; };
-
-  programs.ghostty = import ./programs/ghostty.nix { pkgs = pkgs; };
-
-  programs.tmux = import ./programs/tmux.nix { pkgs = pkgs; };
-
-  programs.mise = import ./programs/mise.nix { pkgs = pkgs; };
-
-
-  programs.aerospace = import ./programs/aerospace.nix { pkgs = pkgs; };
-
-  programs.vscode = import ./programs/code/cursor.nix { pkgs = pkgs; };
-
-  programs.claude-code = import ./programs/tui-code/claude-code.nix { pkgs = pkgs; };
-  programs.opencode = import ./programs/tui-code/open-code.nix { pkgs = pkgs; };
-
+  imports = [
+    ./programs/zsh.nix
+    ./programs/ghostty.nix
+    ./programs/tmux.nix
+    ./programs/git.nix
+    ./programs/mise.nix
+    ./programs/aerospace.nix
+    ./programs/chromium.nix
+    ./programs/btop.nix
+    ./programs/code/cursor.nix
+    ./programs/tui-code/claude-code.nix
+    ./programs/tui-code/open-code.nix
+  ];
 }
