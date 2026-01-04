@@ -34,121 +34,27 @@
   ];
 
   programs.home-manager.enable = true;
-  programs.zsh = {
-    enable = true;
 
-    shellAliases = {
-      tt = "if [ -z \"$TMUX\" ]; then tmux attach \; choose=tree -sw; else tmux choose-tree -sw; fi";
-      switch = "sudo darwin-rebuild switch --flake ~/config && source ~/.zshrc && clear";
+  programs.btop.enable = true;
 
-    };
+  programs.zsh = import ./programs/zsh.nix { pkgs = pkgs; };
 
-    "oh-my-zsh" = {
-      enable = true;
-      plugins = [
-        "git"
-        "brew"
-      ];
-      theme = "robbyrussell";
-    };
+  programs.git = import ./programs/git.nix { pkgs = pkgs; };
 
-  };
+  programs.chromium = import ./programs/chromium.nix { pkgs = pkgs; };
 
-  programs.git = {
-    enable = true;
+  programs.ghostty = import ./programs/ghostty.nix { pkgs = pkgs; };
 
-    ignores = [ ".DS_Store" ];
+  programs.tmux = import ./programs/tmux.nix { pkgs = pkgs; };
 
-    settings = {
-      user.name = "Nikita Dzhezhela";
-      user.email = "dzhezhela.nikita@gmail.com";
-      push.autoSetupRemote = true;
-      user.signingKey = "3DB619E96CE5C4DC";
-      commit.gpgSign = true;
-    };
-  };
-
-  programs.chromium = {
-    enable = true;
-    package = pkgs.google-chrome;
-  };
-
-  programs.ghostty = {
-    enable = true;
-    package = null;
-
-    enableZshIntegration = true;
-
-    settings = {
-      theme = "Raycast Dark";
-      selection-foreground = "#FDFDFD";
-      selection-background = "#F57FFF";
-      background-opacity = 0.9;
-      background-blur = 14;
-      window-padding-y = 0;
-      window-padding-balance = false;
-      font-feature = "-liga,-calt";
-
-      cursor-style = "block";
-      cursor-style-blink = true;
-      shell-integration-features = "no-cursor";
-    };
-  };
-
-  programs.tmux = {
-    enable = true;
-
-    clock24 = true;
-    keyMode = "vi";
-    mouse = true;
-    newSession = true;
-
-    extraConfig = ''
-      set -as terminal-overrides ',*:Ss=\E[%p1%d q'
-    '';
-  };
-
-  programs.btop = {
-    enable = true;
-  };
-
-  programs.mise = {
-    enable = true;
-
-    globalConfig = {
-      tools = {
-        node = "lts";
-        pnpm = "latest";
-        python = "3.11.9";
-        uv = "latest";
-        go = "latest";
-      };
-
-      settings = {
-        experimental = true;
-        idiomatic_version_file_enable_tools = [ "node" ];
-        python.uv_venv_auto = true;
-      };
-    };
-  };
-
-  programs.bun = {
-    enable = true;
-  };
+  programs.mise = import ./programs/mise.nix { pkgs = pkgs; };
 
 
-  programs.claude-code = {
-    enable = true;
+  programs.aerospace = import ./programs/aerospace.nix { pkgs = pkgs; };
 
-    mcpServers = {
-      figma = {
-        type = "http";
-        url = "https://mcp.figma.com/mcp";
-      };
-    };
-  };
+  programs.vscode = import ./programs/code/cursor.nix { pkgs = pkgs; };
 
-  programs.aerospace = import ./aerospace/aerospace.nix { pkgs = pkgs; };
+  programs.claude-code = import ./programs/tui-code/claude-code.nix { pkgs = pkgs; };
+  programs.opencode = import ./programs/tui-code/open-code.nix { pkgs = pkgs; };
 
-  programs.vscode = import ./code/cursor.nix { pkgs = pkgs; };
 }
