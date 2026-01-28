@@ -25,7 +25,7 @@
     vfkit
 
     # Nix
-    nixfmt-rfc-style
+    nixfmt
 
     # Kubernetes
     kubectl
