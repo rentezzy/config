@@ -36,6 +36,7 @@
   programs.home-manager.enable = true;
 
   imports = [
+    ./programs/nvim/nvim.nix
     ./programs/zsh.nix
     ./programs/ghostty.nix
     ./programs/tmux.nix

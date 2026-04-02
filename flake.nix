@@ -1,4 +1,4 @@
-{
+e
   description = "macOS config";
 
   inputs = {
@@ -76,6 +76,7 @@
               "ncdu"
               "mole"
               "webp"
+              "ripgrep"
             ];
 
             taps = [
@@ -106,7 +107,7 @@
             ];
 
             masApps = {
-              Xcode = 497799835;
+              # Xcode = 497799835;
             };
           };
         };
