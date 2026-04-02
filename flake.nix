@@ -59,6 +59,10 @@
           # The platform the configuration will be used on.
           nixpkgs.hostPlatform = "aarch64-darwin";
 
+          nixpkgs.config.permittedInsecurePackages = [
+            "google-chrome-144.0.7559.97"
+          ];
+
           system.defaults = import ./defaults.nix;
 
           homebrew = {
@@ -71,6 +75,7 @@
               "ffmpeg"
               "ncdu"
               "mole"
+              "webp"
             ];
 
             taps = [
@@ -91,7 +96,18 @@
               "pritunl"
               "slack"
               "zoom"
+
+              "prismlauncher"
+
+              "voiceink"
+              "emdash"
+              "t3-code"
+              "claude"
             ];
+
+            masApps = {
+              Xcode = 497799835;
+            };
           };
         };
     in

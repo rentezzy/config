@@ -11,6 +11,7 @@
         uv = "latest";
         go = "latest";
         bun = "latest";
+        java = "temurin-21";
       };
 
       settings = {
