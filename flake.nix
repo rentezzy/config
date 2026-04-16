@@ -1,4 +1,4 @@
-e
+{
   description = "macOS config";
 
   inputs = {
@@ -96,19 +96,22 @@ e
               "beekeeper-studio"
               "pritunl"
               "slack"
+              "slack-cli"
               "zoom"
 
               "prismlauncher"
 
-              "voiceink"
+              "handy"
               "emdash"
-              "t3-code"
-              "claude"
+
+              "droid"
+              "ollama-app"
+              "cursor"
             ];
 
-            masApps = {
-              # Xcode = 497799835;
-            };
+            # masApps = {
+            #   # Xcode = 497799835;
+            # };
           };
         };
     in

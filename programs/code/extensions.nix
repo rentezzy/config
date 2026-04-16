@@ -9,6 +9,7 @@ with pkgs.vscode-marketplace;
   esbenp.prettier-vscode
   biomejs.biome
   yoavbls.pretty-ts-errors
+  denoland.vscode-deno
 
   # GO
   golang.go

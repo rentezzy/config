@@ -54,4 +54,5 @@
   "workbench.productIconTheme" = "icons-carbon";
   "workbench.colorTheme" = "Palenight (Mild Contrast)";
   "telemetry.telemetryLevel" = "off";
+  "update.releaseTrack" = "prerelease";
 }

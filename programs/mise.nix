@@ -7,11 +7,17 @@
       tools = {
         node = "lts";
         pnpm = "latest";
+        deno = "latest";
+        bun = "latest";
         python = "3.11.9";
         uv = "latest";
         go = "latest";
-        bun = "latest";
         java = "temurin-21";
+        "npm:typescript" = "latest";
+        "npm:eslint" = "latest";
+        "npm:biome" = "latest";
+        "npm:vercel" = "latest";
+        "npm:wrangler" = "latest";
       };
 
       settings = {
