@@ -5,7 +5,7 @@ let
   settings = import ./settings.nix;
 in
 {
-  programs.vscode = {
+  programs.cursor = {
     enable = true;
 
     package = pkgs.code-cursor;

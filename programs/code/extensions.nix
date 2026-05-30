@@ -10,6 +10,9 @@ with pkgs.vscode-marketplace;
   biomejs.biome
   yoavbls.pretty-ts-errors
   denoland.vscode-deno
+  
+  # LUA
+  sumneko.lua
 
   # GO
   golang.go
@@ -18,9 +21,9 @@ with pkgs.vscode-marketplace;
   # jakebecker.elixir-ls
 
   # Python
-  ms-python.vscode-pylance
-  ms-python.debugpy
-  ms-python.python
+  # ms-python.vscode-pylance
+  # ms-python.debugpy
+  # ms-python.python
 
   # ms-toolsai.jupyter-renderers
   # ms-toolsai.vscode-jupyter-slideshow

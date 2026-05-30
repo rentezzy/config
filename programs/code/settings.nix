@@ -13,6 +13,9 @@
   "[dockerfile]" = {
     "editor.defaultFormatter" = "ms-azuretools.vscode-containers";
   };
+  "[lua]" = {
+    "editor.defaultFormatter" = "sumneko.lua";
+  };
   "git.confirmSync" = false;
   "explorer.confirmDelete" = false;
   "explorer.confirmDragAndDrop" = false;
