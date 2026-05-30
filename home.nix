@@ -45,6 +45,7 @@
     ./programs/aerospace.nix
     ./programs/chromium.nix
     ./programs/btop.nix
+    ./programs/fzf.nix
     ./programs/code/cursor.nix
     ./programs/tui-code/claude-code.nix
     ./programs/tui-code/open-code.nix
