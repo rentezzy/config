@@ -14,34 +14,16 @@
             apiKey = "{env:CPA_KEY}";
           };
           models = {
-            "oai/gpt-5.3-codex" = {
-              name = "GPT 5.3 Codex";
-              variants = {
-                medium = {
-                  reasoningEffort = "medium";
-                };
-
-                high = {
-                  reasoningEffort = "high";
-                };
-
-                xhigh = {
-                  reasoningEffort = "xhigh";
-                };
-              };
-            };
-            "oai/gpt-5.4" = {
-              name = "GPT 5.4";
+            "oai/gpt-5.5" = {
+              name = "GPT 5.5";
 
               variants = {
                 medium = {
                   reasoningEffort = "medium";
                 };
-
                 high = {
                   reasoningEffort = "high";
                 };
-
                 xhigh = {
                   reasoningEffort = "xhigh";
                 };
