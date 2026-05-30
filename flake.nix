@@ -77,6 +77,9 @@
               "mole"
               "webp"
               "ripgrep"
+              "fd"
+              "gdu"
+              "infisical/get-cli/infisical"
             ];
 
             taps = [
@@ -107,6 +110,7 @@
               "droid"
               "ollama-app"
               "cursor"
+              "claude"
             ];
 
             # masApps = {
