@@ -67,7 +67,7 @@
 
           homebrew = {
             enable = true;
-            onActivation.cleanup = "uninstall";
+            # onActivation.cleanup = "uninstall";
 
             brews = [
               "gh"
@@ -80,6 +80,12 @@
               "fd"
               "gdu"
               "infisical/get-cli/infisical"
+              "tree-sitter-cli"
+              "stylua"
+              "taplo"
+              "cocoapods"
+              "ruby"
+              "cava"
             ];
 
             taps = [

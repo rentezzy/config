@@ -1,7 +1,5 @@
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 {
@@ -41,6 +39,8 @@
     ./programs/ghostty.nix
     ./programs/tmux.nix
     ./programs/git.nix
+    ./programs/cargo.nix
+    ./programs/cava.nix
     ./programs/mise.nix
     ./programs/aerospace.nix
     ./programs/chromium.nix

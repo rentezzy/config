@@ -15,6 +15,7 @@
         java = "temurin-21";
         "npm:typescript" = "latest";
         "npm:eslint" = "latest";
+        "npm:prettier" = "latest";
         "npm:biome" = "latest";
         "npm:vercel" = "latest";
         "npm:wrangler" = "latest";
