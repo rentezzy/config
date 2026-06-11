@@ -55,7 +55,7 @@
   "cursor.composer.usageSummaryDisplay" = "always";
   "typescript.tsserver.maxTsServerMemory" = 4000;
   "workbench.productIconTheme" = "icons-carbon";
-  "workbench.colorTheme" = "Palenight (Mild Contrast)";
+  "workbench.colorTheme" = "Material Palenight Theme";
   "telemetry.telemetryLevel" = "off";
   "update.releaseTrack" = "prerelease";
 }

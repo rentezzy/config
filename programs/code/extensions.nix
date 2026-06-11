@@ -31,8 +31,8 @@ with pkgs.vscode-marketplace;
   # ms-toolsai.vscode-jupyter-cell-tags
 
   # GraphQL
-  graphql.vscode-graphql
-  graphql.vscode-graphql-syntax
+  # graphql.vscode-graphql
+  # graphql.vscode-graphql-syntax
 
   # SVG
   jock.svg
@@ -71,7 +71,7 @@ with pkgs.vscode-marketplace;
   jdinhlife.gruvbox
   mvllow.rose-pine
   subframe7536.theme-maple
-  whizkydee.material-palenight-theme
+  daniel-duc.daniel-material-palenight-theme
   aetherdes.sakura-aetherdes
 
   # Global Icons
