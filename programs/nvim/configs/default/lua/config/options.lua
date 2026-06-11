@@ -10,6 +10,7 @@ vim.opt.signcolumn = "yes"
 vim.opt.cursorline = true
 vim.opt.termguicolors = true
 vim.opt.cmdheight = 0
+vim.opt.showtabline = 0
 
 -- Indentation
 vim.opt.expandtab = true
