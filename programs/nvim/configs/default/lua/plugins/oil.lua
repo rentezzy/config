@@ -1,37 +1,42 @@
 return {
-    {
-        "stevearc/oil.nvim",
-        lazy = false,
-        keys = {
-            {
-                "-",
-                "<cmd>Oil<CR>",
-                desc = "Open parent directory",
-            },
-            {
-                "<leader>e",
-                "<cmd>Oil --float<CR>",
-                desc = "Open file explorer",
-            },
-        },
-        opts = {
-            default_file_explorer = true,
+	{
+		"stevearc/oil.nvim",
+		lazy = false,
+		keys = {
+			{
+				"-",
+				"<cmd>Oil<CR>",
+				desc = "Open parent directory",
+			},
+			{
+				"<leader>e",
+				"<cmd>Oil --float<CR>",
+				desc = "Open file explorer",
+			},
+		},
+		opts = {
+			default_file_explorer = true,
 
-            columns = {
-                "icon",
-            },
+			keymaps = {
+				["<C-h>"] = false,
+				["<C-l>"] = false,
+			},
 
-            view_options = {
-                show_hidden = false,
-            },
+			columns = {
+				"icon",
+			},
 
-            float = {
-                border = "single",
-            },
+			view_options = {
+				show_hidden = false,
+			},
 
-            confirmation = {
-                border = "single",
-            }
-        },
-    },
+			float = {
+				border = "single",
+			},
+
+			confirmation = {
+				border = "single",
+			},
+		},
+	},
 }

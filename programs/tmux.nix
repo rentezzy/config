@@ -6,8 +6,14 @@ let
     rev = "99469c4a9b1ccf77fade25842dc7bafbc8ce9946";
     hash = "sha256-hW8mfwB8F9ZkTQ72WQp/1fy8KL1IIYMZBtZYIwZdMQc=";
   };
+
+  tmuxNavigator = import ../scripts/tmux-navigator/tmux-navigator.nix { inherit pkgs; };
 in
 {
+  home.packages = [
+    tmuxNavigator
+  ];
+
   programs.tmux = {
     enable = true;
 
@@ -26,14 +32,11 @@ in
       set -g @plugin 'tmux-plugins/tpm'
       set -g @plugin 'tmux-plugins/tmux-resurrect'
       set -g @plugin 'tmux-plugins/tmux-continuum'
-      set -g @plugin 'christoomey/vim-tmux-navigator'
 
       ##### General #####
       set -as terminal-overrides ',*:Ss=\E[%p1%d q'
       set-option -g focus-events on
       set -g renumber-windows on
-
-      set -g @vim_navigator_mapping_prev ""
 
       # Better splits
       unbind '"'
@@ -47,7 +50,22 @@ in
       # Reload config
       bind r source-file ~/.config/tmux/tmux.conf \; display-message "tmux config reloaded"
 
-      ##### Vim navigation #####
+      ##### Smart navigation #####
+
+      # Pass Ctrl-hjkl through to Neovim/fzf panes. Everything else is handled by tmux-navigator.
+      nav_passthrough_pattern='(\S+/)?g?\.?(nvim|fzf)(diff)?(-wrapped)?'
+      is_nav_passthrough="ps -o state= -o comm= -t '#{pane_tty}' \
+        | grep -iqE '^[^TXZ ]+ +''${nav_passthrough_pattern}$'"
+
+      bind-key -n C-h if-shell "$is_nav_passthrough" { send-keys C-h } { run-shell -b "${tmuxNavigator}/bin/tmux-navigator h '#{pane_id}'" }
+      bind-key -n C-j if-shell "$is_nav_passthrough" { send-keys C-j } { run-shell -b "${tmuxNavigator}/bin/tmux-navigator j '#{pane_id}'" }
+      bind-key -n C-k if-shell "$is_nav_passthrough" { send-keys C-k } { run-shell -b "${tmuxNavigator}/bin/tmux-navigator k '#{pane_id}'" }
+      bind-key -n C-l if-shell "$is_nav_passthrough" { send-keys C-l } { run-shell -b "${tmuxNavigator}/bin/tmux-navigator l '#{pane_id}'" }
+
+      bind-key -T copy-mode-vi C-h run-shell -b "${tmuxNavigator}/bin/tmux-navigator h '#{pane_id}'"
+      bind-key -T copy-mode-vi C-j run-shell -b "${tmuxNavigator}/bin/tmux-navigator j '#{pane_id}'"
+      bind-key -T copy-mode-vi C-k run-shell -b "${tmuxNavigator}/bin/tmux-navigator k '#{pane_id}'"
+      bind-key -T copy-mode-vi C-l run-shell -b "${tmuxNavigator}/bin/tmux-navigator l '#{pane_id}'"
 
       # Pane navigation
       bind h select-pane -L
