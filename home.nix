@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   ...
 }:
@@ -11,8 +12,15 @@
     EDITOR = "vim";
   };
 
+  home.shell.enableBashIntegration = true;
   home.shell.enableZshIntegration = true;
+  programs.bash.enable = true;
   home.packages = with pkgs; [
+    # Make the local CLI available to interactive shells and headless agents.
+    (writeShellScriptBin "executor" ''
+      exec "${config.home.homeDirectory}/Code/personal-docker/executor/apps/cli/dist/executor-darwin-arm64/bin/executor" "$@"
+    '')
+
     # Podman
     podman
     podman-compose
@@ -46,8 +54,9 @@
     ./programs/chromium.nix
     ./programs/btop.nix
     ./programs/fzf.nix
-    ./programs/code/cursor.nix
-    ./programs/tui-code/claude-code.nix
+    #./programs/code/cursor.nix
+    # ./programs/tui-code/claude-code.nix
     ./programs/tui-code/open-code.nix
+    ./programs/tui-code/pi.nix
   ];
 }

@@ -1,5 +1,10 @@
-{ pkgs, ... }:
+{ config, ... }:
 {
+  # Shims also work in non-interactive shells, without mise's prompt hooks.
+  home.sessionPath = [
+    "${config.home.homeDirectory}/.local/share/mise/shims"
+  ];
+
   programs.mise = {
     enable = true;
 
@@ -12,13 +17,16 @@
         python = "3.11.9";
         uv = "latest";
         go = "latest";
-        java = "temurin-21";
+        java = "temurin-25";
         "npm:typescript" = "latest";
         "npm:eslint" = "latest";
         "npm:prettier" = "latest";
         "npm:biome" = "latest";
         "npm:vercel" = "latest";
         "npm:wrangler" = "latest";
+        "npm:@fission-ai/openspec" = "latest";
+        "npm:agent-browser" = "latest";
+        "npm:rift-snapshot" = "latest";
       };
 
       settings = {

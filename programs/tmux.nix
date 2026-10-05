@@ -35,6 +35,8 @@ in
 
       ##### General #####
       set -as terminal-overrides ',*:Ss=\E[%p1%d q'
+      set -g extended-keys on
+      set -g extended-keys-format csi-u
       set-option -g focus-events on
       set -g renumber-windows on
 

@@ -27,7 +27,7 @@
     }:
     let
       configuration =
-        { pkgs, ... }:
+        { config, pkgs, ... }:
         {
           users.users = {
             ren = {
@@ -41,12 +41,38 @@
 
           ];
 
+          environment.systemPath = [
+            "${config.homebrew.prefix}/bin"
+            "${config.homebrew.prefix}/sbin"
+            "$HOME/.local/share/mise/shims"
+          ];
+
           nixpkgs.overlays = [
             nix-vscode-extensions.overlays.default
           ];
 
           # Necessary for using flakes on this system.
           nix.settings.experimental-features = "nix-command flakes";
+
+          # Aggressively remove old generations every Sunday, then optimise the store.
+          nix.gc = {
+            automatic = true;
+            interval = {
+              Weekday = 0;
+              Hour = 3;
+              Minute = 0;
+            };
+            options = "--delete-old";
+          };
+
+          nix.optimise = {
+            automatic = true;
+            interval = {
+              Weekday = 0;
+              Hour = 4;
+              Minute = 0;
+            };
+          };
 
           # Set Git commit hash for darwin-version.
           system.configurationRevision = self.rev or self.dirtyRev or null;
@@ -67,7 +93,7 @@
 
           homebrew = {
             enable = true;
-            # onActivation.cleanup = "uninstall";
+            onActivation.cleanup = "uninstall";
 
             brews = [
               "gh"
@@ -86,6 +112,9 @@
               "cocoapods"
               "ruby"
               "cava"
+              "k6"
+              "llama.cpp"
+              "poppler"
             ];
 
             taps = [
@@ -106,17 +135,14 @@
               "pritunl"
               "slack"
               "slack-cli"
-              "zoom"
 
               "prismlauncher"
 
               "handy"
-              "emdash"
 
-              "droid"
-              "ollama-app"
               "cursor"
-              "claude"
+              "codex"
+              "claude-code@latest"
             ];
 
             # masApps = {

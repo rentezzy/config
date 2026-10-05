@@ -8,7 +8,7 @@ in
   programs.cursor = {
     enable = true;
 
-    package = pkgs.code-cursor;
+    package = null;
 
     profiles.default = {
       keybindings = keybindings;

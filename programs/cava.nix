@@ -7,9 +7,9 @@
     settings = {
       general = {
         "live-config" = 1;
-        framerate = 60;
+        framerate = 120;
         autosens = 1;
-        sensitivity = 100;
+        sensitivity = 95;
 
         bars = 0;
         bar_width = 2;
@@ -45,24 +45,29 @@
         gradient = 1;
         gradient_count = 4;
 
-        gradient_color_1 = "'#1e3a36'";
+        gradient_color_1 = "'#03FF87'";
         gradient_color_2 = "'#2dd4bf'";
         gradient_color_3 = "'#5eead4'";
-        gradient_color_4 = "'#ccfbf1'";
+        gradient_color_4 = "'#05FFF4'";
       };
 
       smoothing = {
-        noise_reduction = 72;
         monstercat = 0;
+        noise_reduction = 84;
         waves = 0;
       };
 
       eq = {
-        "1" = 1.45;
-        "2" = 1.25;
-        "3" = 1.0;
-        "4" = 0.85;
-        "5" = 0.7;
+        "1" = 1.15;
+        "2" = 1.10;
+        "3" = 1.05;
+        "4" = 1.00;
+        "5" = 0.96;
+        "6" = 0.96;
+        "7" = 1.00;
+        "8" = 1.05;
+        "9" = 1.10;
+        "10" = 1.15;
       };
     };
   };
