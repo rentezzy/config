@@ -17,6 +17,7 @@
         python = "3.11.9";
         uv = "latest";
         go = "latest";
+        zig = "latest";
         java = "temurin-25";
         "npm:typescript" = "latest";
         "npm:eslint" = "latest";
@@ -26,6 +27,8 @@
         "npm:wrangler" = "latest";
         "npm:@fission-ai/openspec" = "latest";
         "npm:agent-browser" = "latest";
+        "npm:agent-device" = "latest";
+        "npm:agent-desktop" = "latest";
         "npm:rift-snapshot" = "latest";
       };
 

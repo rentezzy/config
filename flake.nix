@@ -47,6 +47,12 @@
             "$HOME/.local/share/mise/shims"
           ];
 
+          environment.interactiveShellInit = ''
+            if [ -n "$REX_BIN_DIR" ]; then
+              export PATH="$REX_BIN_DIR:$PATH"
+            fi
+          '';
+
           nixpkgs.overlays = [
             nix-vscode-extensions.overlays.default
           ];
@@ -115,6 +121,7 @@
               "k6"
               "llama.cpp"
               "poppler"
+              "cliproxyapi"
             ];
 
             taps = [
@@ -132,7 +139,6 @@
               "telegram"
               "spotify"
               "beekeeper-studio"
-              "pritunl"
               "slack"
               "slack-cli"
 
@@ -140,7 +146,8 @@
 
               "handy"
 
-              "cursor"
+              #"cursor"
+              "t3-code@nightly"
               "codex"
               "claude-code@latest"
             ];
