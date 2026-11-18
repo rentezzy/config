@@ -30,6 +30,7 @@
         "npm:agent-device" = "latest";
         "npm:agent-desktop" = "latest";
         "npm:rift-snapshot" = "latest";
+        "npm:@monid-ai/cli" = "latest";
       };
 
       settings = {
