@@ -30,7 +30,7 @@
         "npm:agent-device" = "latest";
         "npm:agent-desktop" = "latest";
         "npm:rift-snapshot" = "latest";
-        "npm:@monid-ai/cli" = "latest";
+        "github:rentezzy/nd-sleeper" = "0.2.2";
       };
 
       settings = {

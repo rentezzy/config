@@ -112,6 +112,7 @@
               "fd"
               "gdu"
               "infisical/get-cli/infisical"
+              "usefulsoftwareco/tap/executor-beta"
               "tree-sitter-cli"
               "stylua"
               "taplo"
@@ -122,6 +123,8 @@
               "llama.cpp"
               "poppler"
               "cliproxyapi"
+              "spicetify-cli"
+              "tailscale"
             ];
 
             taps = [
@@ -150,6 +153,7 @@
               "t3-code@nightly"
               "codex"
               "claude-code@latest"
+              "antigravity-cli"
             ];
 
             # masApps = {
