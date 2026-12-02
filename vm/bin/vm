@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+state_root="$HOME/.local/state/vm"
+image_tag="localhost/vm:latest"
+image_tar="$state_root/image.tar"
+guest_subnet="10.200.0.0/30"
+
+usage() {
+  cat <<EOF
+usage: vm <command> [name]   (name defaults to default, reachable as vm-<name>)
+
+  setup      save the CLIProxyAPI key for the machine
+  build      build the image
+  create     create the machine from the built image
+  start      start the machine
+  stop       stop the machine
+  rebuild    build, recreate and start, keeping state
+  destroy    delete the machine, keeping state
+  tailscale  join the tailnet as vm-<name> with tag:vm and tailscale ssh
+  status     show machine status
+  ssh        ssh in as cua over tailscale
+  shell      root shell through smolvm
+  logs       tail service logs
+  viewer     open the desktop viewer
+EOF
+}
+
+die() {
+  echo "vm: $*" >&2
+  exit 1
+}
+
+use_machine() {
+  name="${1:-default}"
+  host="vm-$name"
+  smolfile="$root/machines/$name.smolfile"
+  state="$state_root/$name"
+  [ -f "$smolfile" ] || die "no machine config at $smolfile"
+}
+
+platform() {
+  case "$(uname -m)" in
+    arm64 | aarch64) echo linux/arm64 ;;
+    x86_64) echo linux/amd64 ;;
+    *) die "unsupported arch $(uname -m)" ;;
+  esac
+}
+
+exists() {
+  smolvm machine ls --json | jq -e --arg n "$name" '[.. | objects | select(.name? == $n)] | length > 0' >/dev/null
+}
+
+require_key() {
+  [ -s "$state/secrets/cliproxy-key" ] || die "no proxy key for $name, run: vm setup $name"
+}
+
+cmd_setup() {
+  local key
+  read -rsp "CLIProxyAPI key for $name: " key
+  echo
+  [ -n "$key" ] || die "empty key"
+  install -d -m 0700 "$state" "$state/secrets"
+  (umask 077 && printf '%s' "$key" >"$state/secrets/cliproxy-key")
+}
+
+cmd_build() {
+  podman build --platform "$(platform)" -f "$root/image/Dockerfile" -t "$image_tag" "$root"
+  install -d "$state_root"
+  rm -f "$image_tar.tmp"
+  podman save -o "$image_tar.tmp" "$image_tag"
+  mv "$image_tar.tmp" "$image_tar"
+}
+
+cmd_create() {
+  [ -f "$image_tar" ] || die "no image yet, run: vm build"
+  require_key
+  smolvm machine create --name "$name" -s "$smolfile" --image "$image_tar" --guest-subnet "$guest_subnet"
+}
+
+cmd_start() {
+  require_key
+  smolvm machine start --name "$name"
+}
+
+cmd_stop() {
+  smolvm machine stop --name "$name"
+}
+
+cmd_destroy() {
+  if exists; then
+    smolvm machine stop --name "$name" || true
+    smolvm machine delete --name "$name" --force
+  fi
+}
+
+cmd_rebuild() {
+  cmd_build
+  cmd_destroy
+  cmd_create
+  cmd_start
+}
+
+cmd_tailscale() {
+  smolvm machine exec --stream --name "$name" -- tailscale up --hostname="$host" --advertise-tags=tag:vm --ssh
+}
+
+cmd_viewer() {
+  local token
+  token="$(smolvm machine exec --name "$name" -- cat /run/cua/env-token)"
+  echo "viewer token: $token"
+  open "http://$host:3211/viewer"
+}
+
+command="${1:-}"
+[ -n "$command" ] || { usage; exit 1; }
+shift
+
+case "$command" in
+  -h | --help | help) usage ;;
+  build) cmd_build ;;
+  setup | create | start | stop | rebuild | destroy | tailscale | viewer)
+    use_machine "${1:-}"
+    "cmd_$command"
+    ;;
+  status)
+    use_machine "${1:-}"
+    smolvm machine status --name "$name"
+    ;;
+  ssh)
+    use_machine "${1:-}"
+    [ $# -gt 0 ] && shift
+    exec ssh "cua@$host" "$@"
+    ;;
+  shell)
+    use_machine "${1:-}"
+    exec smolvm machine shell --name "$name"
+    ;;
+  logs)
+    use_machine "${1:-}"
+    exec smolvm machine exec --stream --name "$name" -- sh -c 'tail -n 50 -F /var/log/supervisor/*.log'
+    ;;
+  *) usage; exit 1 ;;
+esac

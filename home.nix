@@ -15,6 +15,7 @@
   # The T3 Code desktop app (brew cask) writes its bundled `t3` CLI here.
   home.sessionPath = [
     "${config.home.homeDirectory}/.t3/bin"
+    "${config.home.homeDirectory}/config/vm/bin"
   ];
 
   home.shell.enableBashIntegration = true;

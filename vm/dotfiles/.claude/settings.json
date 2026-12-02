@@ -1,0 +1,8 @@
+{
+  "model": "opus",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://host.docker.internal:8317",
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "apiKeyHelper": "cat /state/secrets/cliproxy-key"
+}

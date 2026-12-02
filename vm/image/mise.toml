@@ -1,0 +1,7 @@
+[tools]
+node = "24.23.0"
+gh = "2.106.0"
+neovim = "0.12.6"
+"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }
+"npm:@openai/codex" = "latest"
+"github:google-antigravity/antigravity-cli" = { version = "latest", bin = "agy" }
