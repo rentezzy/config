@@ -106,6 +106,8 @@
               "cliproxyapi"
               "spicetify-cli"
               "tailscale"
+              "smol-machines/tap/smolvm"
+              "apktool"
             ];
 
             taps = [

@@ -34,6 +34,7 @@
         "npm:agent-desktop" = "latest";
         "npm:rift-snapshot" = "latest";
         "github:rentezzy/nd-sleeper" = "0.2.2";
+        "github:skylot/jadx" = "latest";
       };
 
       settings = {
