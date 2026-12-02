@@ -165,6 +165,20 @@ in
       on-focused-monitor-changed = [ "move-mouse monitor-lazy-center" ];
       automatically-unhide-macos-hidden-apps = true;
 
+      on-window-detected = [
+        {
+          "if" = {
+            app-id = "anomaly.hex";
+            window-title-regex-substring = "^Hex$";
+          };
+          run = [ "move-node-to-workspace 5" ];
+        }
+        {
+          "if".app-id = "anomaly.hex";
+          run = [ "layout floating" ];
+        }
+      ];
+
       gaps = {
         inner = {
           horizontal = 10;
