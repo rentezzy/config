@@ -18,6 +18,11 @@
         go = "latest";
         zig = "latest";
         rust = "stable";
+        cmake = "latest";
+        "github:nextest-rs/nextest" = {
+          version = "latest";
+          version_prefix = "cargo-nextest-";
+        };
         k6 = "latest";
         ruby = "latest";
         "gem:cocoapods" = "latest";
