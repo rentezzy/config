@@ -56,9 +56,5 @@ in
       ];
       theme = "robbyrussell";
     };
-
-    sessionVariables = {
-      test = "TEST";
-    };
   };
 }

@@ -11,10 +11,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-vscode-extensions = {
-      url = "github:nix-community/nix-vscode-extensions";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -23,7 +19,6 @@
       nix-darwin,
       nixpkgs,
       home-manager,
-      nix-vscode-extensions,
     }:
     let
       configuration =
@@ -52,10 +47,6 @@
               export PATH="$REX_BIN_DIR:$PATH"
             fi
           '';
-
-          nixpkgs.overlays = [
-            nix-vscode-extensions.overlays.default
-          ];
 
           # Necessary for using flakes on this system.
           nix.settings.experimental-features = "nix-command flakes";
@@ -91,10 +82,6 @@
           # The platform the configuration will be used on.
           nixpkgs.hostPlatform = "aarch64-darwin";
 
-          nixpkgs.config.permittedInsecurePackages = [
-            "google-chrome-144.0.7559.97"
-          ];
-
           system.defaults = import ./defaults.nix;
 
           homebrew = {
@@ -105,21 +92,15 @@
               "gh"
               "gnupg"
               "ffmpeg"
-              "ncdu"
-              "mole"
               "webp"
               "ripgrep"
               "fd"
               "gdu"
-              "infisical/get-cli/infisical"
               "usefulsoftwareco/tap/executor-beta"
               "tree-sitter-cli"
               "stylua"
               "taplo"
-              "cocoapods"
-              "ruby"
               "cava"
-              "k6"
               "llama.cpp"
               "poppler"
               "cliproxyapi"
@@ -128,11 +109,11 @@
             ];
 
             taps = [
-              "tw93/tap"
             ];
 
             casks = [
               "ghostty"
+              "google-chrome"
               "raycast"
               "mac-mouse-fix"
 
@@ -143,13 +124,11 @@
               "spotify"
               "beekeeper-studio"
               "slack"
-              "slack-cli"
 
               "prismlauncher"
 
               "handy"
 
-              #"cursor"
               "t3-code@nightly"
               "codex"
               "claude-code@latest"

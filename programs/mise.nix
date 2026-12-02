@@ -12,12 +12,15 @@
       tools = {
         node = "lts";
         pnpm = "latest";
-        deno = "latest";
         bun = "latest";
         python = "3.11.9";
         uv = "latest";
         go = "latest";
         zig = "latest";
+        rust = "stable";
+        k6 = "latest";
+        ruby = "latest";
+        "gem:cocoapods" = "latest";
         java = "temurin-25";
         "npm:typescript" = "latest";
         "npm:eslint" = "latest";

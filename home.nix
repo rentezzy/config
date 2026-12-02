@@ -27,16 +27,10 @@
     podman-tui
 
     # Virtualization
-    qemu
     vfkit
 
     # Nix
     nixfmt
-
-    # Kubernetes
-    kubectl
-    (pkgs.wrapHelm pkgs.kubernetes-helm { plugins = [ pkgs.kubernetes-helmPlugins.helm-secrets ]; })
-    sops
   ];
 
   programs.home-manager.enable = true;
@@ -47,17 +41,12 @@
     ./programs/ghostty.nix
     ./programs/tmux.nix
     ./programs/git.nix
-    ./programs/cargo.nix
     ./programs/cava.nix
     ./programs/mise.nix
     ./programs/aerospace.nix
-    ./programs/chromium.nix
     ./programs/btop.nix
     ./programs/fzf.nix
     ./programs/spicetify/spicetify.nix
-    #./programs/code/cursor.nix
-    # ./programs/tui-code/claude-code.nix
-    # ./programs/tui-code/open-code.nix
     ./programs/tui-code/pi.nix
   ];
 }
