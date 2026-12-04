@@ -17,7 +17,11 @@
         uv = "latest";
         go = "latest";
         zig = "latest";
-        rust = "stable";
+        rust = {
+          version = "stable";
+          mr_boxington = true;
+        };
+        mr-boxington = "latest";
         cmake = "latest";
         "github:nextest-rs/nextest" = {
           version = "latest";
