@@ -13,8 +13,10 @@
   };
 
   # The T3 Code desktop app (brew cask) writes its bundled `t3` CLI here.
+  # bin/ holds symlinks to CLIs bundled inside apps, like Hex's `hex`.
   home.sessionPath = [
     "${config.home.homeDirectory}/.t3/bin"
+    "${config.home.homeDirectory}/config/bin"
     "${config.home.homeDirectory}/config/vm/bin"
   ];
 
