@@ -143,11 +143,13 @@ svg.lucide {
 
 [data-slot="composer-host"] {
   --chat-composer-outline: var(--border);
+  --chat-composer-contrast-outline: var(--border);
   --chat-composer-highlight: transparent;
   box-shadow: none !important;
 }
 [data-slot="composer-host"]:focus-within {
   --chat-composer-outline: #1a5fff;
+  --chat-composer-contrast-outline: #1a5fff;
   box-shadow: 4px 4px 0 0 rgb(26 95 255 / 0.25) !important;
 }
 
