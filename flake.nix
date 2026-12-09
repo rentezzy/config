@@ -116,6 +116,7 @@
             casks = [
               "ghostty"
               "google-chrome"
+              "ardia-browser/tap/ardia"
               "raycast"
               "mac-mouse-fix"
 
