@@ -9,7 +9,9 @@
       user.name = "Nikita Dzhezhela";
       user.email = "dzhezhela.nikita@gmail.com";
       push.autoSetupRemote = true;
-      user.signingKey = "3DB619E96CE5C4DC";
+      user.signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDOHhzRhsqWCmE82YGlH0PfaFD5PQz1FD/MkSWK8MYGp";
+      gpg.format = "ssh";
+      gpg.ssh.program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
       commit.gpgSign = true;
     };
 

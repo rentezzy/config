@@ -119,6 +119,9 @@
               "raycast"
               "mac-mouse-fix"
 
+              "1password"
+              "1password-cli"
+
               "notion"
               "notion-calendar"
 
