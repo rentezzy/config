@@ -2,7 +2,7 @@
 {
   # spicetify-cli comes from Homebrew, which nix-darwin activates before home-manager.
   home.activation.spicetify = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run /usr/bin/env PATH="/opt/homebrew/bin:/usr/bin:/bin" bash ${./install.sh} \
+    run /usr/bin/env PATH="/opt/homebrew/bin:/usr/bin:/bin" bash ${./.}/install.sh \
       || warnEcho "spicetify setup failed, open Spotify once and switch again"
   '';
 
