@@ -63,6 +63,7 @@ version = "stable"
 "~/.t3/userdata/client-settings.json"            = "~/System/config/programs/t3/client-settings.json"
 "~/.config/spicetify/Themes/Sleek"               = "~/System/config/programs/spicetify/themes/Sleek"
 "~/.config/spicetify/Extensions/hidePodcasts.js" = "~/System/config/programs/spicetify/extensions/hidePodcasts.js"
+"~/Library/Application Support/com.nuebling.mac-mouse-fix/config.plist" = { source = "~/System/config/programs/mac-mouse-fix/config.plist", mode = "copy", create_if_missing = true }
 "~/Library/LaunchAgents/local.spicetify-reapply.plist" = { source = "~/System/config/programs/spicetify/reapply.plist", mode = "copy" }
 
 [bootstrap.brew]
@@ -243,3 +244,6 @@ domain = "com.apple.Spotlight"
 key = "MenuItemHidden"
 host = "current"
 value = true
+
+[bootstrap.settings.macos.login_items]
+apps = ["/Applications/1Password.app", "/Applications/Tinycast.app", "/Applications/Hex.app"]
