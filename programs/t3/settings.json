@@ -1,0 +1,227 @@
+{
+  "favorites": [
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    }
+  ],
+  "providerModelPreferences": {
+    "codex": {
+      "hiddenModels": [
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.5"
+      ],
+      "modelOrder": []
+    },
+    "antigravity": {
+      "hiddenModels": [
+        "gpt-oss-120b-medium",
+        "claude-sonnet-5-5",
+        "gemini-3.8-flash",
+        "gemini-pro-orchestrator-argon",
+        "gemini-pro-orchestrator",
+        "gemini-pro-orchestrator-neon",
+        "gemini-4-hydrogen",
+        "gemini-4-argon",
+        "gemini-4-carbon"
+      ],
+      "modelOrder": []
+    }
+  },
+  "storageCleanup": {
+    "worktreeSettledAfterDays": 14,
+    "worktreeOnMerge": true,
+    "worktreeOnDelete": true
+  },
+  "keepAwakeWhileAgentsWork": false,
+  "defaultAutoPull": true,
+  "projectScriptOverrides": {
+    "mcp:5bb8d22d-22a7-442b-96bb-265c6fff1f70": [
+      {
+        "id": "dev",
+        "name": "Dev server",
+        "command": "npm run dev",
+        "icon": "play",
+        "runOnWorktreeCreate": false
+      }
+    ],
+    "34e0c661-7580-49c4-b387-16165da799f9": [
+      {
+        "id": "dev",
+        "name": "Dev",
+        "command": "bun run dev",
+        "icon": "play",
+        "runOnWorktreeCreate": false,
+        "stopOnSettle": true,
+        "previewUrl": "http://127.0.0.1:5173"
+      }
+    ]
+  },
+  "defaultModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-opus-5-5",
+    "options": [
+      {
+        "id": "effort",
+        "value": "high"
+      }
+    ]
+  },
+  "projectSettingsOverrides": {
+    "d9a50f6a-bd0c-4057-803b-4ce4c4822e51": {
+      "defaultThreadEnvMode": "local"
+    },
+    "mcp:5bb8d22d-22a7-442b-96bb-265c6fff1f70": {
+      "defaultProjectScripts": [
+        {
+          "id": "dev",
+          "name": "Dev server",
+          "command": "npm run dev",
+          "icon": "play",
+          "runOnWorktreeCreate": false
+        }
+      ]
+    },
+    "34e0c661-7580-49c4-b387-16165da799f9": {
+      "defaultProjectScripts": [
+        {
+          "id": "dev",
+          "name": "Dev",
+          "command": "bun run dev",
+          "icon": "play",
+          "runOnWorktreeCreate": false,
+          "stopOnSettle": true,
+          "previewUrl": "http://127.0.0.1:5173"
+        }
+      ]
+    }
+  },
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "deviceOnboardingCompleted": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "workflowsEnabled": true,
+  "mcpGatewayEnabled": true,
+  "defaultTheme": "e2e",
+  "defaultThemeSetAt": "2026-12-05T13:01:26.266Z",
+  "addProjectBaseDirectory": "~/Code",
+  "textGenerationModelSelection": {
+    "instanceId": "codex",
+    "model": "gpt-5.5",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "low"
+      }
+    ]
+  },
+  "branchNamingMode": "semantic",
+  "providerInstances": {
+    "codex": {
+      "driver": "codex",
+      "accentColor": "#dc2626",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "binaryPath": "codex",
+        "homePath": "",
+        "shadowHomePath": "",
+        "customModels": []
+      }
+    },
+    "cursor": {
+      "driver": "cursor",
+      "enabled": false,
+      "config": {
+        "binaryPath": "agent",
+        "apiEndpoint": "",
+        "customModels": []
+      }
+    },
+    "grok": {
+      "driver": "grok",
+      "enabled": false,
+      "config": {
+        "binaryPath": "grok",
+        "customModels": []
+      }
+    },
+    "pi": {
+      "driver": "pi",
+      "displayName": "Pi",
+      "enabled": false
+    },
+    "opencode": {
+      "driver": "opencode",
+      "enabled": false,
+      "config": {}
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "environment": [
+        {
+          "name": "ANTHROPIC_BASE_URL",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "ANTHROPIC_AUTH_TOKEN",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        },
+        {
+          "name": "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        }
+      ],
+      "usageAccess": "allowed",
+      "config": {
+        "binaryPath": "/opt/homebrew/bin/claude"
+      }
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "environment": [
+        {
+          "name": "AGY_CLI_FORCE_FILE_TOKEN_STORAGE",
+          "value": "",
+          "sensitive": true,
+          "valueRedacted": true
+        }
+      ],
+      "enabled": true,
+      "usageAccess": "allowed"
+    }
+  },
+  "usageLimitSources": {
+    "cliproxy-127.0.0.1-8317": {
+      "kind": "cliproxy",
+      "url": "http://127.0.0.1:8317",
+      "managementKey": "••••••",
+      "enabled": true
+    }
+  },
+  "mcpServers": {
+    "executor": {
+      "enabled": true,
+      "transport": {
+        "type": "http",
+        "url": "https://mcp.executor.sh/mcp",
+        "headers": []
+      }
+    }
+  }
+}

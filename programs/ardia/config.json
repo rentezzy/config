@@ -1,0 +1,14 @@
+{
+  "$schema": "./config.schema.json",
+  "theme": null,
+  "settings": {
+    "shortcuts": {
+      "focusPreviousPane": "ctrl+h",
+      "focusNextPane": "ctrl+l",
+      "moveSplitPaneLeft": "ctrl+shift+h",
+      "moveSplitPaneDown": "ctrl+shift+j",
+      "moveSplitPaneUp": "ctrl+shift+k",
+      "moveSplitPaneRight": "ctrl+shift+l"
+    }
+  }
+}

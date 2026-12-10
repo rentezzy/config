@@ -55,6 +55,12 @@ version = "stable"
 "~/.config/cava/config"                          = "~/System/config/programs/cava/config"
 "~/.config/nvim"                                 = "~/System/config/programs/nvim"
 "~/.config/mise/config.toml"                     = "~/System/config/programs/mise/config.toml"
+"~/.config/rex/init.lua"                         = "~/System/config/programs/rex/init.lua"
+"~/.config/btop/btop.conf"                       = "~/System/config/programs/btop/btop.conf"
+"~/.config/ardia/config.json"                    = "~/System/config/programs/ardia/config.json"
+"~/.t3/userdata/settings.json"                   = "~/System/config/programs/t3/settings.json"
+"~/.t3/userdata/keybindings.json"                = "~/System/config/programs/t3/keybindings.json"
+"~/.t3/userdata/client-settings.json"            = "~/System/config/programs/t3/client-settings.json"
 "~/.config/spicetify/Themes/Sleek"               = "~/System/config/programs/spicetify/themes/Sleek"
 "~/.config/spicetify/Extensions/hidePodcasts.js" = "~/System/config/programs/spicetify/extensions/hidePodcasts.js"
 "~/Library/LaunchAgents/local.spicetify-reapply.plist" = { source = "~/System/config/programs/spicetify/reapply.plist", mode = "copy" }
@@ -124,7 +130,7 @@ post-dotfiles = [
   "PATH=/opt/homebrew/bin:$PATH ~/System/config/programs/spicetify/setup || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'",
   "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist || echo 'spicetify job did not load, rerun mise bootstrap'",
 ]
-post-defaults = "killall Dock Finder 2>/dev/null || true"
+post-defaults = "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null; killall Dock Finder 2>/dev/null || true"
 post-tools = "cd ~/System/pi && mise x -- bun install --frozen-lockfile"
 
 [bootstrap.settings.macos.dock]
@@ -216,3 +222,24 @@ domain = "com.apple.loginwindow"
 key = "GuestEnabled"
 scope = "system"
 value = false
+
+[bootstrap.settings.macos.spotlight]
+indexing = false
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64", "enabled"]
+value = false
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["65", "enabled"]
+value = false
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.Spotlight"
+key = "MenuItemHidden"
+host = "current"
+value = true
