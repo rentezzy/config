@@ -1,0 +1,4 @@
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+export PATH="$HOME/System/pi/bin:$HOME/.local/share/mise/shims:$HOME/.t3/bin:$HOME/.local/bin:$HOME/System/config/bin:$HOME/System/vm/bin:$PATH"
+export EDITOR="vim"
+export PAGER="less -R"

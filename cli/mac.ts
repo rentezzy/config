@@ -7,7 +7,7 @@ import { status } from "./status.ts";
 
 const VERSION = "1.0.0";
 
-const HELP = `${bold("mac")} ${dim("manage this Mac from ~/config with mise")}
+const HELP = `${bold("mac")} ${dim("manage this Mac from ~/System/config with mise")}
 
 ${bold("usage")}  mac [command] [flags]
 

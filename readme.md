@@ -1,13 +1,17 @@
 # macOS config
 
-Managed with [mise](https://mise.jdx.dev). `dotfiles/` mirrors the home folder and `dotfiles/.config/mise/config.toml` declares packages, tools, dotfiles, macOS settings and hooks. `bin/mac` is a small CLI on top of it, built from `cli/`.
+Managed with [mise](https://mise.jdx.dev). Lives at `~/System/config`, next to `~/System/pi` and `~/System/vm`.
+
+- `programs/<app>/` holds each app's files under plain names. `programs/mise/config.toml` declares where each one links into `~`, plus packages, tools, repos, macOS settings and hooks.
+- `bin/` is on PATH: `mac`, `hex`, `sync-voice-memos`.
+- `cli/` is the source of `mac`.
 
 ## New Mac
 
 ```bash
 xcode-select --install
-git clone https://github.com/rentezzy/config.git ~/config
-~/config/bin/mac apply
+git clone https://github.com/rentezzy/config.git ~/System/config
+~/System/config/bin/mac apply
 ```
 
 ## Day to day

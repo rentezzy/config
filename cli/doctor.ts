@@ -55,7 +55,7 @@ export async function doctor(opts: Opts): Promise<number> {
     add("bootstrap state", issues.length ? "warn" : "ok", issues.length ? `${issues.length} part${issues.length === 1 ? "" : "s"} differ: ${issues.slice(0, 3).map((i) => i.name).join(", ")}` : "everything matches the config", "mac apply");
     const r = snap.repo;
     const dirty = r.changed.length + r.ahead + r.behind;
-    add("config repo", dirty ? "warn" : "ok", dirty ? [r.changed.length && `${r.changed.length} uncommitted`, r.ahead && `${r.ahead} unpushed`, r.behind && `${r.behind} behind`].filter(Boolean).join(", ") : `${r.branch}, clean and pushed`, "git -C ~/config status");
+    add("config repo", dirty ? "warn" : "ok", dirty ? [r.changed.length && `${r.changed.length} uncommitted`, r.ahead && `${r.ahead} unpushed`, r.behind && `${r.behind} behind`].filter(Boolean).join(", ") : `${r.branch}, clean and pushed`, "git -C ~/System/config status");
   }
 
   const declared = new Set(readEntries().filter((e) => e.kind === "brew").map((e) => e.key.replace(/^brew:/, "")));

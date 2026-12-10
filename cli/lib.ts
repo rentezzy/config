@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 
 export const HOME = homedir();
-export const REPO = join(HOME, "config");
-export const REPO_CONFIG = join(REPO, "dotfiles/.config/mise/config.toml");
+export const REPO = join(HOME, "System/config");
+export const REPO_CONFIG = join(REPO, "programs/mise/config.toml");
 export const LIVE_CONFIG = join(HOME, ".config/mise/config.toml");
 
 export interface Opts {

@@ -8,7 +8,7 @@ const recordingsDirectory = join(
   homedir(),
   "Library/Group Containers/group.com.apple.VoiceMemos.shared/Recordings",
 );
-const outputDirectory = join(import.meta.dir, "..", "voices");
+const outputDirectory = join(homedir(), "Documents/Voices");
 const syncWaitMilliseconds = 30_000;
 
 async function run(command: string, args: string[]): Promise<void> {

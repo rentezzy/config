@@ -5,9 +5,6 @@ idiomatic_version_file_enable_tools = ["node"]
 [settings.python]
 uv_venv_auto = true
 
-[settings.dotfiles]
-root = "~/config/dotfiles"
-
 [tools]
 bun = "latest"
 cmake = "latest"
@@ -45,21 +42,21 @@ mr_boxington = true
 version = "stable"
 
 [dotfiles]
-"~/.profile" = {}
-"~/.zshenv" = {}
-"~/.zprofile" = {}
-"~/.zshrc" = {}
-"~/.bash_profile" = {}
-"~/.bashrc" = {}
-"~/.aerospace.toml" = {}
-"~/.config/git/config" = {}
-"~/.config/git/ignore" = {}
-"~/.config/cava/config" = {}
-"~/.config/nvim" = {}
-"~/.config/mise/config.toml" = {}
-"~/.config/spicetify/Themes/Sleek" = {}
-"~/.config/spicetify/Extensions/hidePodcasts.js" = {}
-"~/Library/LaunchAgents/local.spicetify-reapply.plist" = { mode = "copy" }
+"~/.profile"                                     = "~/System/config/programs/shell/profile"
+"~/.zshenv"                                      = "~/System/config/programs/zsh/zshenv"
+"~/.zprofile"                                    = "~/System/config/programs/zsh/zprofile"
+"~/.zshrc"                                       = "~/System/config/programs/zsh/zshrc"
+"~/.bash_profile"                                = "~/System/config/programs/bash/bash_profile"
+"~/.bashrc"                                      = "~/System/config/programs/bash/bashrc"
+"~/.aerospace.toml"                              = "~/System/config/programs/aerospace/aerospace.toml"
+"~/.config/git/config"                           = "~/System/config/programs/git/config"
+"~/.config/git/ignore"                           = "~/System/config/programs/git/ignore"
+"~/.config/cava/config"                          = "~/System/config/programs/cava/config"
+"~/.config/nvim"                                 = "~/System/config/programs/nvim"
+"~/.config/mise/config.toml"                     = "~/System/config/programs/mise/config.toml"
+"~/.config/spicetify/Themes/Sleek"               = "~/System/config/programs/spicetify/themes/Sleek"
+"~/.config/spicetify/Extensions/hidePodcasts.js" = "~/System/config/programs/spicetify/extensions/hidePodcasts.js"
+"~/Library/LaunchAgents/local.spicetify-reapply.plist" = { source = "~/System/config/programs/spicetify/reapply.plist", mode = "copy" }
 
 [bootstrap.brew]
 adopt = true
@@ -117,15 +114,16 @@ adopt = true
 
 [bootstrap.repos]
 "~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
-"~/Code/nix/pi" = { url = "git@github.com:rentezzy/pilled.git" }
+"~/System/pi" = { url = "git@github.com:rentezzy/pilled.git" }
+"~/System/vm" = { url = "git@github.com:rentezzy/vm.git" }
 
 [bootstrap.hooks]
 post-dotfiles = [
-  "PATH=/opt/homebrew/bin:$PATH ~/config/bin/spicetify-setup || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'",
+  "PATH=/opt/homebrew/bin:$PATH ~/System/config/programs/spicetify/setup || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'",
   "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist || echo 'spicetify job did not load, rerun mise bootstrap'",
 ]
 post-defaults = "killall Dock Finder 2>/dev/null || true"
-post-tools = "cd ~/Code/nix/pi && mise x -- bun install --frozen-lockfile"
+post-tools = "cd ~/System/pi && mise x -- bun install --frozen-lockfile"
 
 [bootstrap.settings.macos.dock]
 apps = ["/Applications/Rex.app"]
