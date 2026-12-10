@@ -42,12 +42,6 @@
             "$HOME/.local/share/mise/shims"
           ];
 
-          environment.interactiveShellInit = ''
-            if [ -n "$REX_BIN_DIR" ]; then
-              export PATH="$REX_BIN_DIR:$PATH"
-            fi
-          '';
-
           # Necessary for using flakes on this system.
           nix.settings.experimental-features = "nix-command flakes";
 
