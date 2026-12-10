@@ -18,6 +18,8 @@
     package = null;
     enableBashIntegration = false;
     enableZshIntegration = false;
+    enableFishIntegration = false;
+    enableNushellIntegration = false;
 
     globalConfig = {
       tools = {
