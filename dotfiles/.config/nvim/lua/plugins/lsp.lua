@@ -1,7 +1,6 @@
 local servers = {
   "ts_ls",
   "lua_ls",
-  "nil_ls",
   "jsonls",
   "yamlls",
   "cssls",
@@ -116,16 +115,6 @@ return {
               includeInlayPropertyDeclarationTypeHints = true,
               includeInlayFunctionLikeReturnTypeHints = true,
               includeInlayEnumMemberValueHints = true,
-            },
-          },
-        },
-      })
-
-      vim.lsp.config("nil_ls", {
-        settings = {
-          ["nil"] = {
-            formatting = {
-              command = { "nixfmt" },
             },
           },
         },

@@ -13,7 +13,6 @@ local parsers = {
 	"luadoc",
 	"vim",
 	"vimdoc",
-	"nix",
 	"markdown",
 	"markdown_inline",
 	"bash",

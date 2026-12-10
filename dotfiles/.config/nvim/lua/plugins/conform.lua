@@ -32,8 +32,6 @@ return {
 				markdown = { "prettier" },
 				yaml = { "prettier" },
 
-				nix = { "nixfmt" },
-
 				toml = { "taplo" },
 			},
 

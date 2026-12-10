@@ -6,7 +6,7 @@ idiomatic_version_file_enable_tools = ["node"]
 uv_venv_auto = true
 
 [settings.dotfiles]
-root = "~/config/dotfiles/mise/home"
+root = "~/config/dotfiles"
 
 [tools]
 bun = "latest"
@@ -55,8 +55,10 @@ version = "stable"
 "~/.config/git/config" = {}
 "~/.config/git/ignore" = {}
 "~/.config/cava/config" = {}
-"~/.config/nvim" = { source = "~/config/programs/nvim/configs/default" }
-"~/.config/mise/config.toml" = { source = "~/config/dotfiles/mise/config.toml" }
+"~/.config/nvim" = {}
+"~/.config/mise/config.toml" = {}
+"~/.config/spicetify/Themes/Sleek" = {}
+"~/.config/spicetify/Extensions/hidePodcasts.js" = {}
 "~/Library/LaunchAgents/local.spicetify-reapply.plist" = { mode = "copy" }
 
 [bootstrap.brew]
@@ -118,8 +120,10 @@ adopt = true
 "~/Code/nix/pi" = { url = "git@github.com:rentezzy/pilled.git" }
 
 [bootstrap.hooks]
-post-packages = "PATH=/opt/homebrew/bin:$PATH bash ~/config/programs/spicetify/install.sh || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'"
-post-dotfiles = "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist || echo 'spicetify job did not load, rerun mise bootstrap'"
+post-dotfiles = [
+  "PATH=/opt/homebrew/bin:$PATH ~/config/bin/spicetify-setup || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'",
+  "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist || echo 'spicetify job did not load, rerun mise bootstrap'",
+]
 post-defaults = "killall Dock Finder 2>/dev/null || true"
 post-tools = "cd ~/Code/nix/pi && mise x -- bun install --frozen-lockfile"
 

@@ -20,5 +20,3 @@ done
 
 podman system prune --all --force --build
 podman image prune --all --force --build-cache
-sudo nix-collect-garbage -d
-sudo nix store optimise

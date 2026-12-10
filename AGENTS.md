@@ -1,4 +1,5 @@
 # Agent rules
 
-- NEVER run `darwin-rebuild switch`, the `switch` alias, `darwin-rebuild build`, `nix build` or any other command that builds or activates the configuration. The user applies changes themselves.
-- Only verify Nix changes by formatting (`nixfmt <file>`) and checking syntax (`nix-instantiate --parse <file>`).
+- NEVER run commands that apply the configuration: `mise bootstrap` (without `plan`, `status` or `--dry-run`), `mise dot apply`, `mise bootstrap packages apply|upgrade|prune`, `mise bootstrap macos defaults apply`. The user applies changes themselves.
+- Verify changes with `mise bootstrap plan`, `mise bootstrap --dry-run`, `mise dot status`, `mise dot diff` and `mise bootstrap macos defaults status`.
+- `dotfiles/` mirrors the home folder. Files there are symlinked into `~`, so editing them changes the live machine.
