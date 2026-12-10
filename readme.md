@@ -18,7 +18,7 @@ git clone https://github.com/rentezzy/config.git ~/System/config
 Sign in to 1Password, turn on its SSH agent (Settings → Developer), then:
 
 ```bash
-mkdir -p ~/.ssh && printf 'Host *\n\tIdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"\n' > ~/.ssh/config
+export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 gh auth login
 open -a Spotify    # spicetify needs it to have run once
 ~/System/config/bin/mac apply
