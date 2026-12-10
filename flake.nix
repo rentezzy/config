@@ -84,6 +84,8 @@
 
             brews = [
               "gh"
+              "bash"
+              "bash-completion@2"
               "git"
               "mise"
               "neovim"

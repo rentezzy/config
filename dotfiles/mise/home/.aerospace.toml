@@ -1,0 +1,191 @@
+automatically-unhide-macos-hidden-apps = true
+on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
+start-at-login = true
+
+[gaps.inner]
+horizontal = 10
+vertical = 10
+
+[gaps.outer]
+bottom = 8
+left = 8
+right = 8
+top = 8
+
+[mode.main.binding]
+alt-1 = "workspace 1"
+alt-2 = "workspace 2"
+alt-3 = "workspace 3"
+alt-4 = "workspace 4"
+alt-5 = "workspace 5"
+alt-6 = "workspace 6"
+alt-7 = "workspace 7"
+alt-8 = "workspace 8"
+alt-9 = "workspace 9"
+alt-a = "mode work"
+alt-c = "workspace C"
+alt-comma = "layout accordion horizontal vertical"
+alt-f = "workspace F"
+alt-h = "focus left"
+alt-i = "workspace I"
+alt-j = "focus down"
+alt-k = "focus up"
+alt-l = "focus right"
+alt-o = "workspace O"
+alt-q = "workspace Q"
+alt-s = "mode study"
+alt-shift-1 = "move-node-to-workspace 1"
+alt-shift-2 = "move-node-to-workspace 2"
+alt-shift-3 = "move-node-to-workspace 3"
+alt-shift-4 = "move-node-to-workspace 4"
+alt-shift-5 = "move-node-to-workspace 5"
+alt-shift-6 = "move-node-to-workspace 6"
+alt-shift-7 = "move-node-to-workspace 7"
+alt-shift-8 = "move-node-to-workspace 8"
+alt-shift-9 = "move-node-to-workspace 9"
+alt-shift-c = "move-node-to-workspace C"
+alt-shift-equal = "resize smart +50"
+alt-shift-f = "move-node-to-workspace F"
+alt-shift-h = "move left"
+alt-shift-i = "move-node-to-workspace I"
+alt-shift-j = "move down"
+alt-shift-k = "move up"
+alt-shift-l = "move right"
+alt-shift-minus = "resize smart -50"
+alt-shift-o = "move-node-to-workspace O"
+alt-shift-q = "move-node-to-workspace Q"
+alt-shift-semicolon = "mode service"
+alt-shift-tab = "move-workspace-to-monitor --wrap-around next"
+alt-shift-x = "move-node-to-workspace X"
+alt-shift-z = "move-node-to-workspace Z"
+alt-slash = "layout tiles horizontal vertical"
+alt-tab = "workspace-back-and-forth"
+alt-x = "workspace X"
+alt-z = "workspace Z"
+
+[mode.service.binding]
+alt-shift-h = ["join-with left", "mode main"]
+alt-shift-j = ["join-with down", "mode main"]
+alt-shift-k = ["join-with up", "mode main"]
+alt-shift-l = ["join-with right", "mode main"]
+backspace = ["close-all-windows-but-current", "mode main"]
+esc = ["reload-config", "mode main"]
+f = ["layout floating tiling", "mode main"]
+r = ["flatten-workspace-tree", "mode main"]
+
+[mode.study.binding]
+alt-1 = "workspace S1"
+alt-2 = "workspace S2"
+alt-3 = "workspace S3"
+alt-4 = "workspace S4"
+alt-5 = "workspace S5"
+alt-6 = "workspace S6"
+alt-7 = "workspace S7"
+alt-8 = "workspace S8"
+alt-9 = "workspace S9"
+alt-a = "mode work"
+alt-c = "workspace C"
+alt-comma = "layout accordion horizontal vertical"
+alt-esc = "mode main"
+alt-f = "workspace F"
+alt-h = "focus left"
+alt-i = "workspace I"
+alt-j = "focus down"
+alt-k = "focus up"
+alt-l = "focus right"
+alt-o = "workspace O"
+alt-q = "workspace Q"
+alt-s = "mode study"
+alt-shift-1 = "move-node-to-workspace S1"
+alt-shift-2 = "move-node-to-workspace S2"
+alt-shift-3 = "move-node-to-workspace S3"
+alt-shift-4 = "move-node-to-workspace S4"
+alt-shift-5 = "move-node-to-workspace S5"
+alt-shift-6 = "move-node-to-workspace S6"
+alt-shift-7 = "move-node-to-workspace S7"
+alt-shift-8 = "move-node-to-workspace S8"
+alt-shift-9 = "move-node-to-workspace S9"
+alt-shift-c = "move-node-to-workspace C"
+alt-shift-equal = "resize smart +50"
+alt-shift-f = "move-node-to-workspace F"
+alt-shift-h = "move left"
+alt-shift-i = "move-node-to-workspace I"
+alt-shift-j = "move down"
+alt-shift-k = "move up"
+alt-shift-l = "move right"
+alt-shift-minus = "resize smart -50"
+alt-shift-o = "move-node-to-workspace O"
+alt-shift-q = "move-node-to-workspace Q"
+alt-shift-semicolon = "mode service"
+alt-shift-tab = "move-workspace-to-monitor --wrap-around next"
+alt-shift-x = "move-node-to-workspace X"
+alt-shift-z = "move-node-to-workspace Z"
+alt-slash = "layout tiles horizontal vertical"
+alt-tab = "workspace-back-and-forth"
+alt-x = "workspace X"
+alt-z = "workspace Z"
+
+[mode.work.binding]
+alt-1 = "workspace W1"
+alt-2 = "workspace W2"
+alt-3 = "workspace W3"
+alt-4 = "workspace W4"
+alt-5 = "workspace W5"
+alt-6 = "workspace W6"
+alt-7 = "workspace W7"
+alt-8 = "workspace W8"
+alt-9 = "workspace W9"
+alt-a = "mode work"
+alt-c = "workspace C"
+alt-comma = "layout accordion horizontal vertical"
+alt-esc = "mode main"
+alt-f = "workspace F"
+alt-h = "focus left"
+alt-i = "workspace I"
+alt-j = "focus down"
+alt-k = "focus up"
+alt-l = "focus right"
+alt-o = "workspace O"
+alt-q = "workspace Q"
+alt-s = "mode study"
+alt-shift-1 = "move-node-to-workspace W1"
+alt-shift-2 = "move-node-to-workspace W2"
+alt-shift-3 = "move-node-to-workspace W3"
+alt-shift-4 = "move-node-to-workspace W4"
+alt-shift-5 = "move-node-to-workspace W5"
+alt-shift-6 = "move-node-to-workspace W6"
+alt-shift-7 = "move-node-to-workspace W7"
+alt-shift-8 = "move-node-to-workspace W8"
+alt-shift-9 = "move-node-to-workspace W9"
+alt-shift-c = "move-node-to-workspace C"
+alt-shift-equal = "resize smart +50"
+alt-shift-f = "move-node-to-workspace F"
+alt-shift-h = "move left"
+alt-shift-i = "move-node-to-workspace I"
+alt-shift-j = "move down"
+alt-shift-k = "move up"
+alt-shift-l = "move right"
+alt-shift-minus = "resize smart -50"
+alt-shift-o = "move-node-to-workspace O"
+alt-shift-q = "move-node-to-workspace Q"
+alt-shift-semicolon = "mode service"
+alt-shift-tab = "move-workspace-to-monitor --wrap-around next"
+alt-shift-x = "move-node-to-workspace X"
+alt-shift-z = "move-node-to-workspace Z"
+alt-slash = "layout tiles horizontal vertical"
+alt-tab = "workspace-back-and-forth"
+alt-x = "workspace X"
+alt-z = "workspace Z"
+
+[[on-window-detected]]
+run = ["move-node-to-workspace 5"]
+
+[on-window-detected.if]
+app-id = "anomaly.hex"
+window-title-regex-substring = "^Hex$"
+
+[[on-window-detected]]
+run = ["layout floating"]
+
+[on-window-detected.if]
+app-id = "anomaly.hex"

@@ -1,0 +1,214 @@
+[settings]
+experimental = true
+idiomatic_version_file_enable_tools = ["node"]
+
+[settings.python]
+uv_venv_auto = true
+
+[settings.dotfiles]
+root = "~/config/dotfiles/mise/home"
+
+[tools]
+bun = "latest"
+cmake = "latest"
+"gem:cocoapods" = "latest"
+"github:rentezzy/nd-sleeper" = "0.2.2"
+"github:skylot/jadx" = "latest"
+go = "latest"
+java = "temurin-25"
+k6 = "latest"
+mr-boxington = "latest"
+node = "lts"
+"npm:@fission-ai/openspec" = "latest"
+"npm:agent-browser" = "latest"
+"npm:agent-desktop" = "latest"
+"npm:agent-device" = "latest"
+"npm:biome" = "latest"
+"npm:eslint" = "latest"
+"npm:prettier" = "latest"
+"npm:rift-snapshot" = "latest"
+"npm:typescript" = "latest"
+"npm:vercel" = "latest"
+"npm:wrangler" = "latest"
+pnpm = "latest"
+python = "3.11.9"
+ruby = "latest"
+uv = "latest"
+zig = "latest"
+
+[tools."github:nextest-rs/nextest"]
+version = "latest"
+version_prefix = "cargo-nextest-"
+
+[tools.rust]
+mr_boxington = true
+version = "stable"
+
+[dotfiles]
+"~/.profile" = {}
+"~/.zshenv" = {}
+"~/.zprofile" = {}
+"~/.zshrc" = {}
+"~/.bash_profile" = {}
+"~/.bashrc" = {}
+"~/.aerospace.toml" = {}
+"~/.config/git/config" = {}
+"~/.config/git/ignore" = {}
+"~/.config/cava/config" = {}
+"~/.config/nvim" = { source = "~/config/programs/nvim/configs/default" }
+"~/.config/mise/config.toml" = { source = "~/config/dotfiles/mise/config.toml" }
+"~/Library/LaunchAgents/local.spicetify-reapply.plist" = { mode = "copy" }
+
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.packages]
+"brew:gh" = "latest"
+"brew:bash" = "latest"
+"brew:bash-completion@2" = "latest"
+"brew:git" = "latest"
+"brew:mise" = "latest"
+"brew:neovim" = "latest"
+"brew:fzf" = "latest"
+"brew:btop" = "latest"
+"brew:podman" = "latest"
+"brew:podman-compose" = "latest"
+"brew:podman-tui" = "latest"
+"brew:vfkit" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:webp" = "latest"
+"brew:ripgrep" = "latest"
+"brew:fd" = "latest"
+"brew:gdu" = "latest"
+"brew:usefulsoftwareco/tap/executor-beta" = "latest"
+"brew:tree-sitter-cli" = "latest"
+"brew:stylua" = "latest"
+"brew:taplo" = "latest"
+"brew:cava" = "latest"
+"brew:llama.cpp" = "latest"
+"brew:poppler" = "latest"
+"brew:cliproxyapi" = "latest"
+"brew:spicetify-cli" = "latest"
+"brew:tailscale" = "latest"
+"brew:smol-machines/tap/smolvm" = "latest"
+"brew:apktool" = "latest"
+"brew-cask:rex-app@snapshot" = "latest"
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:ardia-browser/tap/ardia" = "latest"
+"brew-cask:tinycast" = "latest"
+"brew-cask:mac-mouse-fix" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:1password-cli" = "latest"
+"brew-cask:notion" = "latest"
+"brew-cask:notion-calendar" = "latest"
+"brew-cask:telegram" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:beekeeper-studio" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:prismlauncher" = "latest"
+"brew-cask:handy" = "latest"
+"brew-cask:t3-code@nightly" = "latest"
+"brew-cask:codex" = "latest"
+"brew-cask:claude-code@latest" = "latest"
+"brew-cask:antigravity-cli" = "latest"
+
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/Code/nix/pi" = { url = "git@github.com:rentezzy/pilled.git" }
+
+[bootstrap.hooks]
+post-packages = "PATH=/opt/homebrew/bin:$PATH bash ~/config/programs/spicetify/install.sh || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'"
+post-dotfiles = "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist"
+post-defaults = "killall Dock Finder 2>/dev/null || true"
+post-tools = "cd ~/Code/nix/pi && mise x -- bun install --frozen-lockfile"
+
+[bootstrap.settings.macos.dock]
+apps = ["/Applications/Rex.app"]
+autohide = true
+tilesize = 37
+largesize = 56
+magnification = true
+show_recents = false
+mru_spaces = false
+
+[bootstrap.settings.macos.finder]
+sort_folders_first = true
+show_pathbar = true
+show_extensions_warning = false
+preferred_view_style = "list"
+
+[bootstrap.settings.macos.keyboard]
+automatic_capitalization = false
+automatic_spelling_correction = false
+
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.settings.macos.defaults.".GlobalPreferences"]
+"com.apple.mouse.scaling" = 0.6875
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyle = "Dark"
+AppleScrollerPagingBehavior = true
+AppleShowAllExtensions = true
+NSAutomaticInlinePredictionEnabled = false
+"com.apple.mouse.tapBehavior" = 1
+"com.apple.trackpad.trackpadCornerClickBehavior" = 1
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableTilingByEdgeDrag = false
+EnableTilingOptionAccelerator = false
+EnableTopTilingByEdgeDrag = false
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+expose-group-apps = true
+launchanim = false
+mineffect = "scale"
+minimize-to-application = true
+wvous-bl-corner = 1
+wvous-br-corner = 1
+wvous-tl-corner = 1
+wvous-tr-corner = 1
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+AppleShowAllExtensions = true
+FXDefaultSearchScope = "SCcf"
+FXRemoveOldTrashItems = true
+NewWindowTarget = "PfHm"
+ShowExternalHardDrivesOnDesktop = false
+ShowRemovableMediaOnDesktop = false
+
+[bootstrap.settings.macos.defaults."com.apple.screensaver"]
+askForPassword = true
+askForPasswordDelay = 300
+
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+TrackpadRightClick = true
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+TrackpadRightClick = true
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "AirDrop"
+host = "current"
+value = 24
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "BatteryShowPercentage"
+host = "current"
+value = true
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.loginwindow"
+key = "DisableConsoleAccess"
+scope = "system"
+value = true
+
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.loginwindow"
+key = "GuestEnabled"
+scope = "system"
+value = false

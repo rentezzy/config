@@ -1,0 +1,16 @@
+[commit]
+	gpgSign = true
+
+[gpg]
+	format = "ssh"
+
+[gpg "ssh"]
+	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+
+[push]
+	autoSetupRemote = true
+
+[user]
+	email = "dzhezhela.nikita@gmail.com"
+	name = "Nikita Dzhezhela"
+	signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDOHhzRhsqWCmE82YGlH0PfaFD5PQz1FD/MkSWK8MYGp"

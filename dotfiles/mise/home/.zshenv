@@ -1,0 +1,1 @@
+[[ -o login ]] || . "$HOME/.profile"
