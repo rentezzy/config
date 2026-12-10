@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { lstatSync, mkdirSync, mkdtempSync, renameSync, symlinkSync } from "node:fs";
+import { lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { type Opts, LIVE_CONFIG, REPO_CONFIG, accent, dim, emit, fail, info, linked, mise, run, which } from "./lib.ts";
@@ -65,14 +65,13 @@ export async function apply(opts: Opts, args: ApplyArgs): Promise<number> {
         info(dim(`· would run ${s.argv.join(" ")} once mise is installed`));
         continue;
       }
-      let previewEnv: Record<string, string> = {};
-      if (needsLink) {
-        const dir = mkdtempSync(join(tmpdir(), "mac-preview-"));
+      const dir = needsLink ? mkdtempSync(join(tmpdir(), "mac-preview-")) : null;
+      if (dir) {
         symlinkSync(REPO_CONFIG, join(dir, "config.toml"));
-        previewEnv = { MISE_CONFIG_DIR: dir };
         info(dim("· previewing with only the repo config loaded, hooks may print twice"));
       }
-      s.code = run(s.argv, opts, previewEnv);
+      s.code = run(s.argv, opts, dir ? { MISE_CONFIG_DIR: dir } : {});
+      if (dir) rmSync(dir, { recursive: true, force: true });
     } else if (s.step === "back up existing mise config") {
       renameSync(LIVE_CONFIG, `${LIVE_CONFIG}.bak`);
       info(dim(`→ moved ${LIVE_CONFIG} to ${LIVE_CONFIG}.bak`));
