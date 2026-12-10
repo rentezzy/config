@@ -2,6 +2,7 @@
 {
   programs.git = {
     enable = true;
+    package = null;
 
     ignores = [ ".DS_Store" ];
 

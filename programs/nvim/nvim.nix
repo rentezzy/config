@@ -11,9 +11,5 @@ let
   };
 in
 {
-  home.packages = [
-    pkgs.neovim
-  ];
-
   xdg.configFile."nvim".source = "${cfgDir}/default";
 }

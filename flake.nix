@@ -84,7 +84,15 @@
 
             brews = [
               "gh"
-              "gnupg"
+              "git"
+              "mise"
+              "neovim"
+              "fzf"
+              "btop"
+              "podman"
+              "podman-compose"
+              "podman-tui"
+              "vfkit"
               "ffmpeg"
               "webp"
               "ripgrep"
@@ -109,6 +117,7 @@
 
             casks = [
               "rex-app@snapshot"
+              "nikitabobko/tap/aerospace"
               "google-chrome"
               "ardia-browser/tap/ardia"
               "tinycast"

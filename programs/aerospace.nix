@@ -155,12 +155,11 @@ let
   studyBindings = mainBindings // studyOverrides;
 in
 {
-  programs.aerospace = {
-    enable = true;
-    launchd.enable = true;
+  home.file.".aerospace.toml" = {
+    onChange = "/opt/homebrew/bin/aerospace reload-config || true";
 
-    settings = {
-      start-at-login = false;
+    source = (pkgs.formats.toml { }).generate "aerospace" {
+      start-at-login = true;
 
       on-focused-monitor-changed = [ "move-mouse monitor-lazy-center" ];
       automatically-unhide-macos-hidden-apps = true;

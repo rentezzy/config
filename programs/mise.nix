@@ -5,8 +5,19 @@
     "${config.home.homeDirectory}/.local/share/mise/shims"
   ];
 
+  programs.zsh.initContent = ''
+    eval "$(mise activate zsh)"
+  '';
+
+  programs.bash.initExtra = ''
+    eval "$(mise activate bash)"
+  '';
+
   programs.mise = {
     enable = true;
+    package = null;
+    enableBashIntegration = false;
+    enableZshIntegration = false;
 
     globalConfig = {
       tools = {

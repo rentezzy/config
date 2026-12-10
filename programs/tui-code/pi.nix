@@ -11,21 +11,9 @@ let
   piRepoUrl = "git@github.com:rentezzy/pilled.git";
 in
 {
-  # Expose both entry points through the Nix profile, including in headless Bash.
-  home.packages =
-    map
-      (
-        command:
-        pkgs.writeShellScriptBin command ''
-          export PATH="${config.home.profileDirectory}/bin:${config.home.homeDirectory}/.local/share/mise/shims:$PATH"
-          exec "${piRepo}/bin/${command}" "$@"
-        ''
-      )
-      [
-        "pi"
-        "wpi"
-        "ndi"
-      ];
+  home.sessionPath = [
+    "${piRepo}/bin"
+  ];
 
   home.activation.bootstrapPi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     pi_parent=${lib.escapeShellArg piParent}

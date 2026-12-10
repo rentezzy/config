@@ -26,15 +26,6 @@
   home.shell.enableZshIntegration = true;
   programs.bash.enable = true;
   home.packages = with pkgs; [
-    # Podman
-    podman
-    podman-compose
-    podman-tui
-
-    # Virtualization
-    vfkit
-
-    # Nix
     nixfmt
   ];
 
@@ -47,7 +38,6 @@
     ./programs/cava.nix
     ./programs/mise.nix
     ./programs/aerospace.nix
-    ./programs/btop.nix
     ./programs/fzf.nix
     ./programs/spicetify/spicetify.nix
     ./programs/tui-code/pi.nix
