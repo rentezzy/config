@@ -114,6 +114,7 @@
             ];
 
             casks = [
+              "rex-app@snapshot"
               "google-chrome"
               "ardia-browser/tap/ardia"
               "tinycast"

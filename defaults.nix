@@ -26,7 +26,11 @@
   dock.mineffect = "scale";
   dock.minimize-to-application = true;
   dock.mru-spaces = false;
-  dock.persistent-apps = [ ];
+  dock.persistent-apps = [
+    {
+      app = "/Applications/Rex.app";
+    }
+  ];
   dock.show-recents = false;
   dock.wvous-br-corner = 1;
   dock.wvous-bl-corner = 1;
