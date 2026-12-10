@@ -10,7 +10,17 @@ Managed with [mise](https://mise.jdx.dev). Lives at `~/System/config`, next to `
 
 ```bash
 xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 git clone https://github.com/rentezzy/config.git ~/System/config
+~/System/config/bin/mac apply --only packages
+```
+
+Sign in to 1Password, turn on its SSH agent (Settings → Developer), then:
+
+```bash
+mkdir -p ~/.ssh && printf 'Host *\n\tIdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"\n' > ~/.ssh/config
+gh auth login
+open -a Spotify    # spicetify needs it to have run once
 ~/System/config/bin/mac apply
 ```
 
