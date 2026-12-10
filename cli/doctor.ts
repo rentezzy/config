@@ -63,7 +63,7 @@ export async function doctor(opts: Opts): Promise<number> {
   add("undeclared formulae", stray.length ? "warn" : "ok", stray.length ? stray.join(", ") : "none", "mac prune");
 
   const agentsDir = join(HOME, "Library/LaunchAgents");
-  const nixAgents = existsSync(agentsDir) ? readdirSync(agentsDir).filter((f) => f.endsWith(".plist") && readFileSync(join(agentsDir, f), "utf8").includes("/nix/")) : [];
+  const nixAgents = existsSync(agentsDir) ? readdirSync(agentsDir).filter((f) => f.endsWith(".plist") && readFileSync(join(agentsDir, f), "utf8").match(/(^|[:>"\s])\/nix\/|\/run\/current-system|\.nix-profile|\/etc\/profiles\/per-user/m) !== null) : [];
   const nixPaths = ["/nix", join(HOME, ".nix-profile"), join(HOME, ".local/state/nix")].filter((p) => existsSync(p));
   const synthetic = existsSync("/etc/synthetic.conf") && readFileSync("/etc/synthetic.conf", "utf8").includes("nix");
   const nix = [...nixPaths, ...nixAgents.map((a) => `${a} has /nix paths`), ...(synthetic ? ["/etc/synthetic.conf"] : [])];

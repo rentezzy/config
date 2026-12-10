@@ -32,8 +32,8 @@ ${bold("examples")}
   mac                               status
   mac add ripgrep                   mise tool, since mise wins over brew
   mac add slack                     cask, since nothing else has it
-  mac add t3-code --channel nightly cask variant t3-code@nightly
-  mac add node --version 24         pinned mise tool
+  mac add t3-code@nightly           cask variant, @ is part of brew names
+  mac add node@24                   pinned mise tool
   mac add jq --brew -n --json       preview as JSON, forcing brew
   mac rm aerospace --zap            uninstall the cask and its preferences
   mac up bun slack                  upgrade two things
@@ -52,17 +52,16 @@ const COMMAND_HELP: Record<string, string> = {
                       macos-defaults, macos-launchd-agents, tools, final-hook
   --update            pull repos and refresh package metadata first
   --force-dotfiles    overwrite files that conflict with dotfile links`,
-  add: `${bold("mac add")} <name>... [--mise|--brew|--cask] [--channel c] [--version v] [--no-install] [-n] [--json]
+  add: `${bold("mac add")} <name[@version]>... [--mise|--brew|--cask] [--no-install] [-n] [--json]
   Looks the name up in mise, brew formulae and brew casks, and picks the first hit in
-  that order. Tracks latest unless told otherwise.
+  that order. Tracks latest unless a version is given.
+  @ means a version for mise (node@24, node@lts) and a variant for brew
+  (t3-code@nightly, python@3.12). Add --brew or --cask to get the brew meaning.
   --mise, --brew, --cask   force a source
-  --channel c              release channel: brew variants like @nightly, @snapshot, or
-                           mise versions like lts, stable, nightly
-  --version v              pin a mise tool version (brew always tracks latest)
   --no-install             only write the config (brew and casks)
   Prefixes work too: npm:prettier, github:owner/repo, brew:jq, cask:slack`,
   rm: `${bold("mac rm")} <name>... [--keep] [--zap] [-n] [-y] [--json]
-  Matches declared entries by full key, short name or name without channel.
+  Matches declared entries by full key, short name or name without its @ variant.
   --keep   remove from the config but leave it installed
   --zap    for casks, also trash the app's preferences and caches`,
   up: `${bold("mac up")} [name...] [--only brew,cask,tools] [-n] [--json]
@@ -81,7 +80,7 @@ const COMMAND_HELP: Record<string, string> = {
   podman runs system prune --all: stopped containers, unused images, networks, build cache.`,
 };
 
-const VALUE_FLAGS = new Set(["--only", "--skip", "--channel", "--version"]);
+const VALUE_FLAGS = new Set(["--only", "--skip"]);
 const BOOL_FLAGS: Record<string, string[]> = {
   status: ["--offline"],
   apply: ["--update", "--force-dotfiles"],
@@ -94,7 +93,6 @@ const BOOL_FLAGS: Record<string, string[]> = {
 };
 const VALUE_ALLOWED: Record<string, string[]> = {
   apply: ["--only", "--skip"],
-  add: ["--channel", "--version"],
   up: ["--only"],
   prune: ["--only"],
   clean: ["--only"],
@@ -121,7 +119,7 @@ function parse(argv: string[]): Parsed {
       a = a.slice(0, eq);
     }
     if (inline !== null && !VALUE_FLAGS.has(a)) fail(`${a} takes no value`, 2);
-    if (a === "--version" && !commandSet) {
+    if (a === "--version") {
       process.stdout.write(`mac ${VERSION}\n`);
       process.exit(0);
     }
@@ -169,7 +167,7 @@ async function main(): Promise<number> {
     case "add": {
       const sources = (["mise", "brew", "cask"] as const).filter((s) => f(`--${s}`));
       if (sources.length > 1) fail("pick one of --mise, --brew, --cask", 2);
-      return add(p.positional, p.opts, { source: sources[0] ?? null, channel: p.values["--channel"] ?? null, version: p.values["--version"] ?? null, noInstall: f("--no-install") });
+      return add(p.positional, p.opts, { source: sources[0] ?? null, noInstall: f("--no-install") });
     }
     case "rm":
       return rm(p.positional, p.opts, { keep: f("--keep"), zap: f("--zap") });

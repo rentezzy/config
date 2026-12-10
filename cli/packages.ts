@@ -4,8 +4,6 @@ type Source = "mise" | "brew" | "cask";
 
 export interface AddArgs {
   source: Source | null;
-  channel: string | null;
-  version: string | null;
   noInstall: boolean;
 }
 
@@ -66,13 +64,12 @@ async function resolve(query: string, args: AddArgs, entries: Entry[]): Promise<
 
   const atVersion = name.match(/^([^@]+)@(.+)$/);
   const already = match(prefix ? query : name, entries, false).concat(atVersion ? match(atVersion[1], entries, false) : []);
-  const pinChange = already.length > 0 && already.every((e) => e.kind === "tool") && (args.version !== null || args.channel !== null || atVersion !== null);
-  if (already.length && !pinChange && !args.source && !args.channel) {
+  const pinChange = already.length > 0 && already.every((e) => e.kind === "tool") && atVersion !== null;
+  if (already.length && !pinChange && !args.source) {
     return { query, chosen: null, alternatives: [], declared: already[0].key };
   }
-  const miseVersion = args.version ?? args.channel ?? (atVersion ? atVersion[2] : "latest");
-  const brewName = args.channel ? `${name.replace(/@.*$/, "")}@${args.channel}` : name;
-  if (args.version && source !== "mise" && source !== null) return { query, chosen: null, alternatives: [], error: "--version only applies to mise tools, brew always tracks latest (use --channel for variants like @nightly)" };
+  const miseVersion = atVersion ? atVersion[2] : "latest";
+  const brewName = name;
 
   const lookups: Promise<Candidate | null>[] = [
     source === null || source === "mise" ? miseLookup(name, miseVersion) : Promise.resolve(null),
@@ -82,14 +79,13 @@ async function resolve(query: string, args: AddArgs, entries: Entry[]): Promise<
   const found = (await Promise.all(lookups)).filter((c): c is Candidate => c !== null);
   if (!found.length) return { query, chosen: null, alternatives: [], error: `nothing named ${brewName} in ${source ?? "mise, brew or casks"}` };
   const [chosen, ...alternatives] = found;
-  if (args.version && chosen.source !== "mise") return { query, chosen: null, alternatives: found, error: `${query} resolved to ${chosen.entry}, and --version only applies to mise tools (use --channel for brew variants)` };
   const sameKind = (e: Entry) => (chosen.source === "mise" ? e.kind === "tool" : e.kind !== "tool");
   const existing = entries.find((e) => sameKind(e) && (e.key === chosen.entry || e.key.replace(/^brew(-cask)?:/, "") === chosen.entry.replace(/^brew(-cask)?:/, "")));
   return { query, chosen, alternatives, declared: existing?.key };
 }
 
 export async function add(names: string[], opts: Opts, args: AddArgs): Promise<number> {
-  if (!names.length) fail("usage: mac add <name>... [--brew|--cask|--mise] [--channel c] [--version v]", 2);
+  if (!names.length) fail("usage: mac add <name[@version]>... [--mise|--brew|--cask]", 2);
   const entries = readEntries();
   const resolved = await Promise.all(names.map((n) => resolve(n, args, entries)));
   const results: (Resolution & { code?: number })[] = [];
