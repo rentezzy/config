@@ -1,6 +1,6 @@
 # macOS config
 
-Managed with [mise](https://mise.jdx.dev). Lives at `~/System/config`, next to `~/System/pi` and `~/System/vm`.
+Managed with [mise](https://mise.jdx.dev). Lives at `~/System/config`, next to `~/System/pi`, `~/System/vm` and `~/System/agents.md`, which `mac apply` clones on a new Mac.
 
 - `programs/<app>/` holds each app's files under plain names. `programs/mise/config.toml` declares where each one links into `~`, plus packages, tools, repos, macOS settings and hooks.
 - `bin/` is on PATH: `mac`, `hex`, `sync-voice-memos`.

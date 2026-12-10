@@ -116,6 +116,7 @@ adopt = true
 "~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
 "~/System/pi" = { url = "git@github.com:rentezzy/pilled.git" }
 "~/System/vm" = { url = "git@github.com:rentezzy/vm.git" }
+"~/System/agents.md" = { url = "git@github.com:rentezzy/agents.md.git" }
 
 [bootstrap.hooks]
 post-dotfiles = [
