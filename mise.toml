@@ -1,0 +1,11 @@
+[tools]
+"github:vercel-labs/scriptc" = "0.5.2"
+
+[tasks.build]
+description = "Compile the mac CLI into bin/mac"
+sources = ["cli/*.ts"]
+outputs = ["bin/mac"]
+run = [
+  "scriptc build cli/mac.ts -o .scriptc/mac --strip",
+  "cp .scriptc/mac bin/mac",
+]
