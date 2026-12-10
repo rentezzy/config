@@ -81,7 +81,8 @@ export async function doctor(opts: Opts): Promise<number> {
     } catch {}
     const dirs = [...plistPath.split(":"), ...cachePath.split(":")].filter((d) => d.startsWith(HOME));
     const stale = [...new Set(dirs.filter((d) => !existsSync(d)))];
-    const missing = ["System/config/bin", ".local/share/mise/shims"].map((d) => join(HOME, d)).filter((d) => !plistPath.split(":").includes(d));
+    const effective = new Set([...plistPath.split(":"), ...cachePath.split(":")]);
+    const missing = ["System/config/bin", ".local/share/mise/shims"].map((d) => join(HOME, d)).filter((d) => !effective.has(d));
     const problems = [...stale.map((d) => `${d.replace(HOME, "~")} is gone`), ...missing.map((d) => `${d.replace(HOME, "~")} is missing`)];
     add(
       "agent PATH",

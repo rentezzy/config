@@ -58,7 +58,9 @@ export function env(): Record<string, string> {
   if (childEnv) return childEnv;
   const base: Record<string, string> = {};
   for (const [k, v] of Object.entries(process.env)) if (v !== undefined) base[k] = v;
-  base.PATH = ["/opt/homebrew/bin", "/opt/homebrew/sbin", join(HOME, ".local/bin"), base.PATH ?? "/usr/bin:/bin:/usr/sbin:/sbin"].join(":");
+  const path = (base.PATH ?? "/usr/bin:/bin:/usr/sbin:/sbin").split(":");
+  for (const dir of ["/opt/homebrew/bin", "/opt/homebrew/sbin", join(HOME, ".local/bin")]) if (!path.includes(dir)) path.push(dir);
+  base.PATH = path.join(":");
   base.HOMEBREW_NO_ENV_HINTS = "1";
   if (!base.GITHUB_TOKEN && !base.MISE_GITHUB_TOKEN && which("gh")) {
     const r = spawnSync("gh", ["auth", "token"], { encoding: "utf8", env: base });
