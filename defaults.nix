@@ -26,11 +26,7 @@
   dock.mineffect = "scale";
   dock.minimize-to-application = true;
   dock.mru-spaces = false;
-  dock.persistent-apps = [
-    {
-      app = "/Applications/Ghostty.app";
-    }
-  ];
+  dock.persistent-apps = [ ];
   dock.show-recents = false;
   dock.wvous-br-corner = 1;
   dock.wvous-bl-corner = 1;

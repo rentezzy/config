@@ -114,7 +114,6 @@
             ];
 
             casks = [
-              "ghostty"
               "google-chrome"
               "ardia-browser/tap/ardia"
               "raycast"

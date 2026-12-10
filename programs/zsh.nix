@@ -37,7 +37,6 @@ in
     enable = true;
 
     shellAliases = {
-      tt = "if [ -z \"$TMUX\" ]; then tmux attach \; choose=tree -sw; else tmux choose-tree -sw; fi";
       switch = "sudo darwin-rebuild switch --flake ~/config && source ~/.zshrc && unset __HM_SESS_VARS_SOURCED && source ~/.zprofile && rehash && clear";
       nix-clean = "sudo nix-collect-garbage -d && sudo nix store optimise";
       cleanup = "${cleanupCaches}/bin/cleanup-caches";

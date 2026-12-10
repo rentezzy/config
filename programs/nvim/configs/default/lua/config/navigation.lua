@@ -1,7 +1,5 @@
 local M = {}
 
-local helper = "tmux-navigator"
-
 local terminal_control_keys = {
 	h = "\008",
 	j = "\010",
@@ -16,25 +14,8 @@ local rex_directions = {
 	l = "right",
 }
 
-local function in_tmux()
-	return vim.env.TMUX ~= nil and vim.env.TMUX_PANE ~= nil
-end
-
 local function in_rex()
 	return vim.env.REX_BLOCK ~= nil
-end
-
-local function call_tmux(direction)
-	if not in_tmux() then
-		return
-	end
-
-	local output = vim.fn.system({ helper, direction, vim.env.TMUX_PANE })
-
-	if vim.v.shell_error ~= 0 then
-		local message = output ~= "" and output or "tmux-navigator failed"
-		vim.notify(message, vim.log.levels.WARN)
-	end
 end
 
 -- rex panes don't always have rex on PATH, but they always set REX_BIN_DIR
@@ -55,7 +36,7 @@ local function call_rex(direction)
 	end)
 end
 
-function M.navigate(vim_direction, tmux_direction)
+function M.navigate(vim_direction, direction)
 	local before = vim.api.nvim_get_current_win()
 
 	vim.cmd.wincmd(vim_direction)
@@ -64,14 +45,8 @@ function M.navigate(vim_direction, tmux_direction)
 		return
 	end
 
-	-- tmux is the inner multiplexer when nvim runs in tmux inside rex
-	if in_tmux() then
-		call_tmux(tmux_direction)
-		return
-	end
-
 	if in_rex() then
-		call_rex(tmux_direction)
+		call_rex(direction)
 	end
 end
 
@@ -84,32 +59,32 @@ local function send_terminal_control(direction)
 	end
 end
 
-function M.terminal_navigate(vim_direction, tmux_direction)
+function M.terminal_navigate(vim_direction, direction)
 	if vim.bo.filetype == "fzf" then
-		send_terminal_control(tmux_direction)
+		send_terminal_control(direction)
 		return
 	end
 
 	vim.cmd.stopinsert()
-	M.navigate(vim_direction, tmux_direction)
+	M.navigate(vim_direction, direction)
 
 	if vim.bo.buftype == "terminal" then
 		vim.cmd.startinsert()
 	end
 end
 
-local function map_normal(lhs, vim_direction, tmux_direction, desc)
+local function map_normal(lhs, vim_direction, direction, desc)
 	vim.keymap.set("n", lhs, function()
-		M.navigate(vim_direction, tmux_direction)
+		M.navigate(vim_direction, direction)
 	end, {
 		desc = desc,
 		silent = true,
 	})
 end
 
-local function map_terminal(lhs, vim_direction, tmux_direction, desc)
+local function map_terminal(lhs, vim_direction, direction, desc)
 	vim.keymap.set("t", lhs, function()
-		M.terminal_navigate(vim_direction, tmux_direction)
+		M.terminal_navigate(vim_direction, direction)
 	end, {
 		desc = desc,
 		silent = true,

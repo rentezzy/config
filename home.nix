@@ -43,8 +43,6 @@
   imports = [
     ./programs/nvim/nvim.nix
     ./programs/zsh.nix
-    ./programs/ghostty.nix
-    ./programs/tmux.nix
     ./programs/git.nix
     ./programs/cava.nix
     ./programs/mise.nix
