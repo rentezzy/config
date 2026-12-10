@@ -71,6 +71,26 @@ export async function doctor(opts: Opts): Promise<number> {
 
   add("spicetify job", agentState.code === 0 ? "ok" : "warn", agentState.code === 0 ? "loaded" : "not loaded", "mac apply --only dotfiles");
 
+  const t3Plist = join(agentsDir, "com.t3tools.t3code.service.plist");
+  const t3Cache = join(HOME, ".t3/userdata/shell-environment-cache.json");
+  if (existsSync(t3Plist)) {
+    const plistPath = (await capture("plutil", ["-extract", "EnvironmentVariables.PATH", "raw", "-o", "-", t3Plist])).stdout.trim();
+    let cachePath = "";
+    try {
+      cachePath = (JSON.parse(readFileSync(t3Cache, "utf8")) as { environment?: { PATH?: string | null } | null }).environment?.PATH ?? "";
+    } catch {}
+    const dirs = [...plistPath.split(":"), ...cachePath.split(":")].filter((d) => d.startsWith(HOME));
+    const stale = [...new Set(dirs.filter((d) => !existsSync(d)))];
+    const missing = ["System/config/bin", ".local/share/mise/shims"].map((d) => join(HOME, d)).filter((d) => !plistPath.split(":").includes(d));
+    const problems = [...stale.map((d) => `${d.replace(HOME, "~")} is gone`), ...missing.map((d) => `${d.replace(HOME, "~")} is missing`)];
+    add(
+      "agent PATH",
+      problems.length ? "warn" : "ok",
+      problems.length ? `T3 agents run with a stale PATH: ${problems.slice(0, 3).join(", ")}${problems.length > 3 ? `, +${problems.length - 3} more` : ""}` : "T3 service PATH is current",
+      `from Terminal.app: rm ${t3Cache.replace(HOME, "~")}; env -i HOME="$HOME" USER="$USER" SHELL=/bin/zsh /bin/zsh -lc 't3 service uninstall && t3 service install'`,
+    );
+  }
+
   const failed = checks.filter((c) => c.status === "fail").length;
   const warned = checks.filter((c) => c.status === "warn").length;
   if (opts.json) {
