@@ -116,7 +116,7 @@
             casks = [
               "google-chrome"
               "ardia-browser/tap/ardia"
-              "raycast"
+              "tinycast"
               "mac-mouse-fix"
 
               "1password"
