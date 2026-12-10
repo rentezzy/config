@@ -21,8 +21,10 @@ Sign in to 1Password, turn on its SSH agent (Settings → Developer), then:
 export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 gh auth login
 open -a Spotify    # spicetify needs it to have run once
-~/System/config/bin/mac apply
+~/System/config/bin/mac apply --force-dotfiles
 ```
+
+Open T3 Code, Ardia and Mac Mouse Fix only after this, so they pick up the repo's settings instead of creating their own.
 
 ## Day to day
 
