@@ -119,7 +119,7 @@ adopt = true
 
 [bootstrap.hooks]
 post-packages = "PATH=/opt/homebrew/bin:$PATH bash ~/config/programs/spicetify/install.sh || echo 'spicetify setup failed, open Spotify once and rerun mise bootstrap'"
-post-dotfiles = "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist"
+post-dotfiles = "launchctl bootout gui/$(id -u)/local.spicetify-reapply 2>/dev/null || true; launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.spicetify-reapply.plist || echo 'spicetify job did not load, rerun mise bootstrap'"
 post-defaults = "killall Dock Finder 2>/dev/null || true"
 post-tools = "cd ~/Code/nix/pi && mise x -- bun install --frozen-lockfile"
 
