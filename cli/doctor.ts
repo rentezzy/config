@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { type Opts, FAIL, HOME, LIVE_CONFIG, OK, WARN, linked, accent, bold, capture, dim, emit, env, pad, readEntries, red, which } from "./lib.ts";
+import { type Opts, FAIL, HOME, LIVE_CONFIG, OK, WARN, linked, accent, bold, capture, dim, emit, env, pad, readEntries, red, show, which } from "./lib.ts";
+import { restartArgv, runningServices, staleServices } from "./services.ts";
 import { snapshot } from "./status.ts";
 
 interface Check {
@@ -14,13 +15,14 @@ export async function doctor(opts: Opts): Promise<number> {
   const checks: Check[] = [];
   const add = (name: string, status: Check["status"], detail: string, fix?: string) => checks.push({ name, status, detail, fix });
 
-  const [clt, miseDoctor, leaves, shellPath, snap, agentState] = await Promise.all([
+  const [clt, miseDoctor, leaves, shellPath, snap, agentState, brewServices] = await Promise.all([
     capture("xcode-select", ["-p"]),
     capture("mise", ["-C", HOME, "doctor", "--json"]),
     capture("brew", ["leaves"]),
     capture("/bin/zsh", ["-lc", "print -r -- $PATH"]),
     snapshot(true).catch((e: Error) => e),
     capture("launchctl", ["print", `gui/${process.getuid?.() ?? 501}/local.spicetify-reapply`]),
+    runningServices(),
   ]);
 
   add("xcode tools", clt.code === 0 ? "ok" : "fail", clt.code === 0 ? clt.stdout.trim() : "missing", "xcode-select --install");
@@ -70,6 +72,18 @@ export async function doctor(opts: Opts): Promise<number> {
   add("nix leftovers", nix.length ? "warn" : "ok", nix.length ? nix.join(", ") : "none", nixAgents.includes("com.t3tools.t3code.service.plist") ? "t3 service uninstall && t3 service install, from Terminal.app" : undefined);
 
   add("spicetify job", agentState.code === 0 ? "ok" : "warn", agentState.code === 0 ? "loaded" : "not loaded", "mac apply --only dotfiles");
+
+  const stale = await staleServices(brewServices);
+  add(
+    "brew services",
+    stale.length ? "warn" : "ok",
+    stale.length
+      ? stale.map((s) => `${s.name} (${s.runningVersion ? `${s.runningVersion} → ${s.installedVersion}` : `started before ${s.installedVersion}`})`).join(", ")
+      : brewServices.length
+        ? `${brewServices.length} running, all current`
+        : "none running",
+    stale.length ? stale.map((s) => show(restartArgv(s))).join(" && ") : undefined,
+  );
 
   const t3Plist = join(agentsDir, "com.t3tools.t3code.service.plist");
   const t3Cache = join(HOME, ".t3/userdata/shell-environment-cache.json");

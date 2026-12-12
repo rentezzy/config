@@ -1,5 +1,5 @@
 import { hostname } from "node:os";
-import { type Opts, HOME, OK, REPO, WARN, accent, bold, capture, dim, emit, pad, readEntries } from "./lib.ts";
+import { type Opts, HOME, OK, REPO, WARN, accent, bold, capture, dim, emit, isSelfUpdating, pad, readEntries } from "./lib.ts";
 
 interface PkgState {
   package: string;
@@ -18,8 +18,8 @@ interface BootstrapStatus {
 }
 
 interface BrewOutdated {
-  formulae?: { name: string; installed_versions?: string[] | null; current_version?: string | null }[] | null;
-  casks?: { name: string; installed_versions?: string[] | null; current_version?: string | null }[] | null;
+  formulae?: { name: string; installed_versions?: string[] | null; current_version?: string | null; pinned?: boolean | null }[] | null;
+  casks?: { name: string; installed_versions?: string[] | null; current_version?: string | null; pinned?: boolean | null }[] | null;
 }
 
 interface MiseOutdated {
@@ -97,7 +97,10 @@ export async function snapshot(offline: boolean): Promise<Snapshot> {
     for (const p of group.packages ?? []) pkgs.push({ package: `${manager}:${p.package}`, desired_state: p.desired_state, state: p.state, reason: p.reason });
   }
   const brewOut = bo && bo.code === 0 ? parseJson<BrewOutdated>(bo.stdout, {}) : {};
-  const pkgUpdates: Outdated[] = [...(brewOut.formulae ?? []), ...(brewOut.casks ?? [])]
+  const pkgUpdates: Outdated[] = [
+    ...(brewOut.formulae ?? []).filter((o) => !o.pinned),
+    ...(brewOut.casks ?? []).filter((o) => !o.pinned && !isSelfUpdating(o.name)),
+  ]
     .filter((o) => declared.has((o.name.split("/").pop() ?? o.name).toLowerCase()))
     .map((o) => {
       const installed = o.installed_versions ?? [];

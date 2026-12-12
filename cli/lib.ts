@@ -172,6 +172,13 @@ export function shortName(key: string): string {
   return bare.split("/").pop() ?? bare;
 }
 
+const SELF_UPDATING_CASKS = new Set(["t3-code", "rex-app", "rex"]);
+
+export function isSelfUpdating(name: string): boolean {
+  const base = shortName(name).replace(/@.*/, "").toLowerCase();
+  return SELF_UPDATING_CASKS.has(base);
+}
+
 export function channelOf(key: string): string | null {
   const name = shortName(key);
   const at = name.indexOf("@");

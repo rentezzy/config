@@ -1,4 +1,6 @@
-import { type Entry, type Opts, HOME, accent, bold, capture, confirm, dim, emit, fail, info, match, mise, readEntries, removeLine, run, shortName } from "./lib.ts";
+import { createInterface } from "node:readline/promises";
+import { type Entry, type Opts, HOME, accent, bold, capture, confirm, dim, emit, fail, info, isSelfUpdating, match, mise, readEntries, removeLine, run, shortName, show } from "./lib.ts";
+import { linkedVersion, restartArgv, runningServices } from "./services.ts";
 
 type Source = "mise" | "brew" | "cask";
 
@@ -210,11 +212,12 @@ export interface UpArgs {
   only: string[];
 }
 
-const SELF_UPDATING_CASKS = new Set(["t3-code", "rex-app", "rex"]);
-
-function isSelfUpdating(name: string): boolean {
-  const base = shortName(name).replace(/@.*/, "").toLowerCase();
-  return SELF_UPDATING_CASKS.has(base);
+async function askYes(question: string): Promise<boolean> {
+  const rl = createInterface({ input: process.stdin, output: process.stderr });
+  const answer = await rl.question(`${accent("?")} ${question} ${dim("[Y/n]")} `);
+  rl.close();
+  const trimmed = answer.trim();
+  return trimmed === "" || /^y(es)?$/i.test(trimmed);
 }
 
 export async function up(names: string[], opts: Opts, args: UpArgs): Promise<number> {
@@ -282,6 +285,9 @@ export async function up(names: string[], opts: Opts, args: UpArgs): Promise<num
   }
   if (tools.length) steps.push({ target: "tools", argv: named(tools).length ? mise("upgrade", ...dry, ...named(tools)) : mise("upgrade", "--global", ...dry) });
 
+  const upgradesFormulae = !opts.dryRun && steps.some((s) => s.target === "formulae" || (s.argv[0] === "brew" && !s.argv.includes("--cask")));
+  const beforeServices = upgradesFormulae ? await runningServices() : [];
+
   const results: { target: string; argv: string[]; code: number }[] = [];
   let code = 0;
   for (const s of steps) {
@@ -289,6 +295,33 @@ export async function up(names: string[], opts: Opts, args: UpArgs): Promise<num
     results.push({ ...s, code: rc });
     if (rc !== 0) code = rc;
   }
+
+  for (const svc of beforeServices) {
+    const after = linkedVersion(svc.optPath);
+    if (!after || after === svc.installedVersion) continue;
+    const argv = restartArgv(svc);
+    if (svc.scope === "user") {
+      if (!opts.json) info(dim(`· restarting ${svc.name} (${svc.installedVersion} → ${after})`));
+      const rc = run(argv, opts);
+      results.push({ target: `service:${svc.name}`, argv, code: rc });
+      if (rc !== 0) code = rc;
+      continue;
+    }
+    const canSudoNoPrompt = (await capture("sudo", ["-n", "true"])).code === 0;
+    if (!process.stdin.isTTY && !canSudoNoPrompt) {
+      if (!opts.json) info(dim(`· restart ${svc.name} (${svc.installedVersion} → ${after}): ${show(argv)}`));
+      continue;
+    }
+    const shouldRestart = opts.yes || canSudoNoPrompt || (await askYes(`restart root service ${svc.name} (${svc.installedVersion} → ${after}) with sudo?`));
+    if (!shouldRestart) {
+      if (!opts.json) info(dim(`· skipped ${svc.name}, run: ${show(argv)}`));
+      continue;
+    }
+    const rc = run(argv, opts);
+    results.push({ target: `service:${svc.name}`, argv, code: rc });
+    if (rc !== 0) code = rc;
+  }
+
   if (opts.json) emit({ ok: code === 0, dry_run: opts.dryRun, results });
   return code;
 }
