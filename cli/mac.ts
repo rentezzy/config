@@ -66,7 +66,8 @@ const COMMAND_HELP: Record<string, string> = {
   --zap    for casks, also trash the app's preferences and caches`,
   up: `${bold("mac up")} [name...] [--only brew,cask,tools] [-n] [--json]
   No names: upgrade every declared formula, cask and tool, keeping version pins.
-  Pinned casks (brew pin) are skipped. Mise itself updates as the brew:mise formula.
+  Pinned casks (brew pin) and self-updating apps (T3 Code, Rex) are skipped.
+  Mise itself updates as the brew:mise formula.
   Names: upgrade matching declared entries, falling back to anything brew or mise has.`,
   prune: `${bold("mac prune")} [--only brew,cask,tools] [--force] [--zap] [-n] [-y] [--json]
   Previews undeclared formulae, casks and unused tool versions, then asks.

@@ -210,6 +210,13 @@ export interface UpArgs {
   only: string[];
 }
 
+const SELF_UPDATING_CASKS = new Set(["t3-code", "rex-app", "rex"]);
+
+function isSelfUpdating(name: string): boolean {
+  const base = shortName(name).replace(/@.*/, "").toLowerCase();
+  return SELF_UPDATING_CASKS.has(base);
+}
+
 export async function up(names: string[], opts: Opts, args: UpArgs): Promise<number> {
   checkOnly(args.only, ["brew", "cask", "tools"]);
   const dry = opts.dryRun ? ["--dry-run"] : [];
@@ -239,6 +246,10 @@ export async function up(names: string[], opts: Opts, args: UpArgs): Promise<num
       }
       const brewList = await capture("brew", ["list", "--versions", n]);
       if (brewList.code === 0 && brewList.stdout.trim()) {
+        if (isSelfUpdating(n)) {
+          if (!opts.json) info(dim(`· skipping self-updating ${shortName(n)}`));
+          continue;
+        }
         steps.push({ target: n, argv: ["brew", "upgrade", ...dry, n] });
         continue;
       }
@@ -261,10 +272,12 @@ export async function up(names: string[], opts: Opts, args: UpArgs): Promise<num
   if (formulae.length) steps.unshift({ target: "formulae", argv: mise("bootstrap", "packages", "upgrade", "--yes", "--manager", "brew", ...dry, ...named(formulae)) });
   if (casks.length) {
     const pinned = new Set((await capture("brew", ["list", "--pinned", "--cask"])).stdout.split("\n").map((l) => l.trim()).filter(Boolean));
-    const tokens = casks.map(shortName);
-    const skipped = tokens.filter((t) => pinned.has(t));
-    if (skipped.length && !opts.json) info(dim(`· skipping pinned ${skipped.join(", ")}`));
-    const rest = tokens.filter((t) => !pinned.has(t));
+    const tokens = [...new Set(casks.map(shortName))];
+    const skippedSelf = tokens.filter(isSelfUpdating);
+    const skippedPinned = tokens.filter((t) => !isSelfUpdating(t) && pinned.has(t));
+    if (skippedSelf.length && !opts.json) info(dim(`· skipping self-updating ${skippedSelf.join(", ")}`));
+    if (skippedPinned.length && !opts.json) info(dim(`· skipping pinned ${skippedPinned.join(", ")}`));
+    const rest = tokens.filter((t) => !isSelfUpdating(t) && !pinned.has(t));
     if (rest.length) steps.push({ target: "casks", argv: ["brew", "upgrade", "--cask", ...dry, ...rest] });
   }
   if (tools.length) steps.push({ target: "tools", argv: named(tools).length ? mise("upgrade", ...dry, ...named(tools)) : mise("upgrade", "--global", ...dry) });
