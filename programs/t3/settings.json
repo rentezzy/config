@@ -60,6 +60,18 @@
         "stopOnSettle": true,
         "previewUrl": "http://127.0.0.1:5173"
       }
+    ],
+    "d7b12269-9101-452c-a8c5-de2dfd8fbcfe": [
+      {
+        "id": "docs-uk-preview",
+        "name": "Docs Preview (UK)",
+        "command": "DOCS_DIR=\"$PWD/docs\" pnpm --dir /Users/ren/Code/oss/e2e-docs dev -- --port 4321",
+        "icon": "play",
+        "runOnWorktreeCreate": false,
+        "stopOnSettle": true,
+        "previewUrl": "http://127.0.0.1:4321/desktop?lang=uk&view=split",
+        "autoOpenPreview": true
+      }
     ]
   },
   "defaultModelSelection": {
@@ -91,6 +103,20 @@
           "runOnWorktreeCreate": false,
           "stopOnSettle": true,
           "previewUrl": "http://127.0.0.1:5173"
+        }
+      ]
+    },
+    "d7b12269-9101-452c-a8c5-de2dfd8fbcfe": {
+      "defaultProjectScripts": [
+        {
+          "id": "docs-uk-preview",
+          "name": "Docs Preview (UK)",
+          "command": "DOCS_DIR=\"$PWD/docs\" pnpm --dir /Users/ren/Code/oss/e2e-docs dev -- --port 4321",
+          "icon": "play",
+          "runOnWorktreeCreate": false,
+          "stopOnSettle": true,
+          "previewUrl": "http://127.0.0.1:4321/desktop?lang=uk&view=split",
+          "autoOpenPreview": true
         }
       ]
     }
