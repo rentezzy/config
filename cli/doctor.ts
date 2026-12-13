@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { type Opts, FAIL, HOME, LIVE_CONFIG, OK, WARN, linked, accent, bold, capture, dim, emit, env, pad, readEntries, red, show, which } from "./lib.ts";
+import { runningCaskApps, staleCaskApps } from "./apps.ts";
 import { restartArgv, runningServices, staleServices } from "./services.ts";
 import { snapshot } from "./status.ts";
 
@@ -15,7 +16,7 @@ export async function doctor(opts: Opts): Promise<number> {
   const checks: Check[] = [];
   const add = (name: string, status: Check["status"], detail: string, fix?: string) => checks.push({ name, status, detail, fix });
 
-  const [clt, miseDoctor, leaves, shellPath, snap, agentState, brewServices] = await Promise.all([
+  const [clt, miseDoctor, leaves, shellPath, snap, agentState, brewServices, caskApps] = await Promise.all([
     capture("xcode-select", ["-p"]),
     capture("mise", ["-C", HOME, "doctor", "--json"]),
     capture("brew", ["leaves"]),
@@ -23,6 +24,7 @@ export async function doctor(opts: Opts): Promise<number> {
     snapshot(true).catch((e: Error) => e),
     capture("launchctl", ["print", `gui/${process.getuid?.() ?? 501}/local.spicetify-reapply`]),
     runningServices(),
+    runningCaskApps(),
   ]);
 
   add("xcode tools", clt.code === 0 ? "ok" : "fail", clt.code === 0 ? clt.stdout.trim() : "missing", "xcode-select --install");
@@ -73,7 +75,7 @@ export async function doctor(opts: Opts): Promise<number> {
 
   add("spicetify job", agentState.code === 0 ? "ok" : "warn", agentState.code === 0 ? "loaded" : "not loaded", "mac apply --only dotfiles");
 
-  const stale = await staleServices(brewServices);
+  const [stale, staleApps] = await Promise.all([staleServices(brewServices), staleCaskApps(caskApps)]);
   add(
     "brew services",
     stale.length ? "warn" : "ok",
@@ -83,6 +85,16 @@ export async function doctor(opts: Opts): Promise<number> {
         ? `${brewServices.length} running, all current`
         : "none running",
     stale.length ? stale.map((s) => show(restartArgv(s))).join(" && ") : undefined,
+  );
+  add(
+    "cask apps",
+    staleApps.length ? "warn" : "ok",
+    staleApps.length
+      ? staleApps.map((a) => `${a.name} (${a.version ? `running older than ${a.version}` : "updated on disk"})`).join(", ")
+      : caskApps.length
+        ? `${caskApps.length} running, all current`
+        : "none running",
+    staleApps.length ? `quit and reopen ${staleApps.map((a) => a.name).join(", ")}` : undefined,
   );
 
   const t3Plist = join(agentsDir, "com.t3tools.t3code.service.plist");

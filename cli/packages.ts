@@ -1,6 +1,7 @@
 import { createInterface } from "node:readline/promises";
 import { type Entry, type Opts, HOME, accent, bold, capture, confirm, dim, emit, fail, info, isSelfUpdating, match, mise, readEntries, removeLine, run, shortName, show } from "./lib.ts";
-import { linkedVersion, restartArgv, runningServices } from "./services.ts";
+import { type RunningCaskApp, readBundle, runningCaskApps, terminateApp } from "./apps.ts";
+import { type BrewService, linkedVersion, restartArgv, runningServices } from "./services.ts";
 
 type Source = "mise" | "brew" | "cask";
 
@@ -286,7 +287,11 @@ export async function up(names: string[], opts: Opts, args: UpArgs): Promise<num
   if (tools.length) steps.push({ target: "tools", argv: named(tools).length ? mise("upgrade", ...dry, ...named(tools)) : mise("upgrade", "--global", ...dry) });
 
   const upgradesFormulae = !opts.dryRun && steps.some((s) => s.target === "formulae" || (s.argv[0] === "brew" && !s.argv.includes("--cask")));
-  const beforeServices = upgradesFormulae ? await runningServices() : [];
+  const upgradesCasks = !opts.dryRun && steps.some((s) => s.target === "casks" || s.argv[0] === "brew");
+  const [beforeServices, beforeApps] = await Promise.all([
+    upgradesFormulae ? runningServices() : (async (): Promise<BrewService[]> => [])(),
+    upgradesCasks ? runningCaskApps() : (async (): Promise<RunningCaskApp[]> => [])(),
+  ]);
 
   const results: { target: string; argv: string[]; code: number }[] = [];
   let code = 0;
@@ -319,6 +324,28 @@ export async function up(names: string[], opts: Opts, args: UpArgs): Promise<num
     }
     const rc = run(argv, opts);
     results.push({ target: `service:${svc.name}`, argv, code: rc });
+    if (rc !== 0) code = rc;
+  }
+
+  for (const app of beforeApps) {
+    const after = await readBundle(app.appPath);
+    if (!after || (after.ino === app.ino && after.version === app.version)) continue;
+    const change = app.version && after.version && app.version !== after.version ? ` (${app.version} → ${after.version})` : "";
+    if (!app.background) {
+      if (!opts.json) info(dim(`· restart ${app.name}${change} when ready`));
+      continue;
+    }
+    if (!opts.json) info(dim(`· restarting ${app.name}${change}`));
+    const stopped = await terminateApp(app.pids);
+    if (!stopped) {
+      if (!opts.json) info(accent(`  ${app.name} did not exit cleanly, restart it manually`));
+      results.push({ target: `app:${app.token}`, argv: ["open", "-ga", app.appPath], code: 1 });
+      code = 1;
+      continue;
+    }
+    const argv = ["open", "-ga", app.appPath];
+    const rc = run(argv, opts);
+    results.push({ target: `app:${app.token}`, argv, code: rc });
     if (rc !== 0) code = rc;
   }
 

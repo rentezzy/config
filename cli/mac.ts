@@ -67,7 +67,7 @@ const COMMAND_HELP: Record<string, string> = {
   up: `${bold("mac up")} [name...] [--only brew,cask,tools] [-n] [--json]
   No names: upgrade every declared formula, cask and tool, keeping version pins.
   Pinned casks (brew pin) and self-updating apps (T3 Code, Rex) are skipped.
-  Upgraded Homebrew services are restarted (prompting for sudo on root services).
+  Upgraded Homebrew services and background cask apps are restarted (prompting for sudo on root services).
   Mise itself updates as the brew:mise formula.
   Names: upgrade matching declared entries, falling back to anything brew or mise has.`,
   prune: `${bold("mac prune")} [--only brew,cask,tools] [--force] [--zap] [-n] [-y] [--json]
@@ -75,7 +75,7 @@ const COMMAND_HELP: Record<string, string> = {
   --force  also remove self-updating casks mise cannot prove unchanged
   --zap    also trash pruned casks' preferences and caches`,
   doctor: `${bold("mac doctor")} [--json]
-  Checks tooling, the config link, PATH, drift, the repo, stray formulae and nix leftovers.
+  Checks tooling, the config link, PATH, drift, the repo, stray formulae, stale services/apps and nix leftovers.
   Exits 1 when a check fails.`,
   clean: `${bold("mac clean")} [--only caches,chrome,notion,telegram,podman] [-n] [-y] [--json]
   Shows sizes first, then deletes after a confirmation. Items macOS protects are skipped.
