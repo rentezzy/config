@@ -7,6 +7,10 @@
     {
       "provider": "antigravity",
       "model": "gemini-4-neon"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra"
     }
   ],
   "providerModelPreferences": {
@@ -131,6 +135,10 @@
   "threadGroupsEnabled": true,
   "workflowsEnabled": true,
   "mcpGatewayEnabled": true,
+  "disabledAgentMcpServers": [
+    "cua_repl",
+    "node_repl"
+  ],
   "defaultTheme": "e2e",
   "defaultThemeSetAt": "2026-12-05T13:01:26.266Z",
   "addProjectBaseDirectory": "~/Code",
@@ -148,7 +156,6 @@
   "providerInstances": {
     "codex": {
       "driver": "codex",
-      "accentColor": "#dc2626",
       "enabled": true,
       "usageAccess": "allowed",
       "config": {
