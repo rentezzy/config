@@ -36,6 +36,10 @@ zig = "latest"
 version = "latest"
 version_prefix = "cargo-nextest-"
 
+[tools."pypi:google-colab-cli"]
+version = "latest"
+python = "3.12"
+
 [tools.rust]
 mr_boxington = true
 version = "stable"

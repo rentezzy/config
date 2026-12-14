@@ -26,7 +26,7 @@ interface Resolution {
   error?: string;
 }
 
-const MISE_BACKENDS = /^(aqua|asdf|cargo|conda|core|dotnet|gem|github|gitlab|go|http|npm|pipx|spm|ubi|vfox|s3|forgejo|uv):/;
+const MISE_BACKENDS = /^(aqua|asdf|cargo|conda|core|dotnet|forgejo|gem|github|gitlab|go|http|npm|packslip|pipx|pypi|s3|spinel|spm|ubi|uv|vfox):/;
 
 interface BrewInfo {
   formulae?: { name: string; full_name: string; desc?: string | null; homepage?: string | null }[] | null;
