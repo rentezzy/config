@@ -134,6 +134,7 @@
   "idleCompaction": "onReturn",
   "threadGroupsEnabled": true,
   "workflowsEnabled": true,
+  "backgroundCompactionEnabled": true,
   "mcpGatewayEnabled": true,
   "disabledAgentMcpServers": [
     "cua_repl",
