@@ -172,7 +172,7 @@ export function shortName(key: string): string {
   return bare.split("/").pop() ?? bare;
 }
 
-const SELF_UPDATING_CASKS = new Set(["t3-code", "rex-app", "rex"]);
+const SELF_UPDATING_CASKS = new Set(["t3-code", "rex-app", "rex", "ardia"]);
 
 export function isSelfUpdating(name: string): boolean {
   const base = shortName(name).replace(/@.*/, "").toLowerCase();

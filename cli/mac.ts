@@ -66,7 +66,7 @@ const COMMAND_HELP: Record<string, string> = {
   --zap    for casks, also trash the app's preferences and caches`,
   up: `${bold("mac up")} [name...] [--only brew,cask,tools] [-n] [--json]
   No names: upgrade every declared formula, cask and tool, keeping version pins.
-  Pinned casks (brew pin) and self-updating apps (T3 Code, Rex) are skipped.
+  Pinned casks (brew pin) and self-updating apps (T3 Code, Rex, Ardia) are skipped.
   Upgraded Homebrew services and background cask apps are restarted (prompting for sudo on root services).
   Mise itself updates as the brew:mise formula.
   Names: upgrade matching declared entries, falling back to anything brew or mise has.`,
