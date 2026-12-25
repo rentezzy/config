@@ -9,6 +9,7 @@ uv_venv_auto = true
 bun = "latest"
 cmake = "latest"
 "gem:cocoapods" = "latest"
+"github:anomalyco/blood" = "latest"
 "github:rentezzy/nd-sleeper" = "0.2.2"
 "github:skylot/jadx" = "latest"
 go = "latest"

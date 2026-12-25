@@ -17,6 +17,7 @@ local parsers = {
 	"markdown_inline",
 	"bash",
 	"regex",
+	"blood",
 }
 
 return {
@@ -25,6 +26,17 @@ return {
 		lazy = false,
 		build = ":TSUpdate",
 		config = function()
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "TSUpdate",
+				callback = function()
+					require("nvim-treesitter.parsers").blood = {
+						install_info = {
+							url = "https://github.com/anomalyco/tree-sitter-blood",
+						},
+					}
+				end,
+			})
+
 			require("nvim-treesitter").setup()
 
 			require("nvim-treesitter").install(parsers)
@@ -34,7 +46,16 @@ return {
 					local ok = pcall(vim.treesitter.start, args.buf)
 
 					if ok then
-						vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+						if vim.bo[args.buf].filetype == "blood" then
+							local win = vim.fn.bufwinid(args.buf)
+							if win ~= -1 then
+								vim.wo[win][0].foldmethod = "expr"
+								vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+								vim.wo[win][0].foldlevel = 99
+							end
+						else
+							vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+						end
 					end
 				end,
 			})

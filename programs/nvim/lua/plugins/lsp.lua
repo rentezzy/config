@@ -128,9 +128,24 @@ return {
         },
       })
 
+      vim.lsp.config("blood", {
+        cmd = { "blood", "lsp" },
+        filetypes = { "blood" },
+        root_dir = function(bufnr, on_dir)
+          local name = vim.api.nvim_buf_get_name(bufnr)
+          local root = vim.fs.root(name, "workspace.blood")
+            or vim.fs.root(name, "package.blood")
+            or vim.fs.root(name, ".git")
+          if root then
+            on_dir(root)
+          end
+        end,
+      })
+
       for _, server in ipairs(servers) do
         vim.lsp.enable(server)
       end
+      vim.lsp.enable("blood")
 
       -- Buffer-local LSP keymaps.
       vim.api.nvim_create_autocmd("LspAttach", {
