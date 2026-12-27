@@ -55,26 +55,26 @@ mr_boxington = true
 version = "stable"
 
 [dotfiles]
-"~/.profile"                                     = "~/System/config/programs/shell/profile"
-"~/.zshenv"                                      = "~/System/config/programs/zsh/zshenv"
-"~/.zprofile"                                    = "~/System/config/programs/zsh/zprofile"
-"~/.zshrc"                                       = "~/System/config/programs/zsh/zshrc"
-"~/.bash_profile"                                = "~/System/config/programs/bash/bash_profile"
-"~/.bashrc"                                      = "~/System/config/programs/bash/bashrc"
-"~/.aerospace.toml"                              = "~/System/config/programs/aerospace/aerospace.toml"
-"~/.ssh/config"                                  = "~/System/config/programs/ssh/config"
-"~/.config/git/config"                           = "~/System/config/programs/git/config"
-"~/.config/git/ignore"                           = "~/System/config/programs/git/ignore"
-"~/.config/cava/config"                          = "~/System/config/programs/cava/config"
-"~/.config/nvim"                                 = "~/System/config/programs/nvim"
-"~/.config/mise/config.toml"                     = "~/System/config/programs/mise/config.toml"
-"~/.config/rex/init.lua"                         = "~/System/config/programs/rex/init.lua"
-"~/.config/btop/btop.conf"                       = "~/System/config/programs/btop/btop.conf"
-"~/.config/ardia/config.json"                    = "~/System/config/programs/ardia/config.json"
-"~/.t3/userdata/settings.json"                   = "~/System/config/programs/t3/settings.json"
-"~/.t3/userdata/keybindings.json"                = "~/System/config/programs/t3/keybindings.json"
-"~/.t3/userdata/client-settings.json"            = "~/System/config/programs/t3/client-settings.json"
-"~/.config/spicetify/Themes/Sleek"               = "~/System/config/programs/spicetify/themes/Sleek"
+"~/.profile" = "~/System/config/programs/shell/profile"
+"~/.zshenv" = "~/System/config/programs/zsh/zshenv"
+"~/.zprofile" = "~/System/config/programs/zsh/zprofile"
+"~/.zshrc" = "~/System/config/programs/zsh/zshrc"
+"~/.bash_profile" = "~/System/config/programs/bash/bash_profile"
+"~/.bashrc" = "~/System/config/programs/bash/bashrc"
+"~/.aerospace.toml" = "~/System/config/programs/aerospace/aerospace.toml"
+"~/.ssh/config" = "~/System/config/programs/ssh/config"
+"~/.config/git/config" = "~/System/config/programs/git/config"
+"~/.config/git/ignore" = "~/System/config/programs/git/ignore"
+"~/.config/cava/config" = "~/System/config/programs/cava/config"
+"~/.config/nvim" = "~/System/config/programs/nvim"
+"~/.config/mise/config.toml" = "~/System/config/programs/mise/config.toml"
+"~/.config/rex/init.lua" = "~/System/config/programs/rex/init.lua"
+"~/.config/btop/btop.conf" = "~/System/config/programs/btop/btop.conf"
+"~/.config/ardia/config.json" = "~/System/config/programs/ardia/config.json"
+"~/.t3/userdata/settings.json" = "~/System/config/programs/t3/settings.json"
+"~/.t3/userdata/keybindings.json" = "~/System/config/programs/t3/keybindings.json"
+"~/.t3/userdata/client-settings.json" = "~/System/config/programs/t3/client-settings.json"
+"~/.config/spicetify/Themes/Sleek" = "~/System/config/programs/spicetify/themes/Sleek"
 "~/.config/spicetify/Extensions/hidePodcasts.js" = "~/System/config/programs/spicetify/extensions/hidePodcasts.js"
 "~/Library/Application Support/com.nuebling.mac-mouse-fix/config.plist" = { source = "~/System/config/programs/mac-mouse-fix/config.plist", mode = "copy", create_if_missing = true }
 "~/Library/LaunchAgents/local.spicetify-reapply.plist" = { source = "~/System/config/programs/spicetify/reapply.plist", mode = "copy" }
@@ -258,4 +258,8 @@ host = "current"
 value = true
 
 [bootstrap.settings.macos.login_items]
-apps = ["/Applications/1Password.app", "/Applications/Tinycast.app", "/Applications/Hex.app"]
+apps = [
+  "/Applications/1Password.app",
+  "/Applications/Tinycast.app",
+  "/Applications/Hex.app",
+]
