@@ -42,6 +42,7 @@ version_prefix = "cargo-nextest-"
 version = "latest"
 asset_pattern = "Hex-macos-arm64.tar.gz"
 strip_components = 0
+minimum_release_age = "0s"
 os = ["macos/arm64"]
 postinstall = "~/System/config/programs/hex/postinstall"
 
