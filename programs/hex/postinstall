@@ -1,0 +1,48 @@
+#!/bin/bash
+set -euo pipefail
+
+source="${MISE_TOOL_INSTALL_PATH:?run by mise}/Hex.app"
+target="/Applications/Hex.app"
+staged="/Applications/.Hex.app.installing"
+previous="/Applications/.Hex.app.previous"
+requirement='=anchor apple generic and identifier "anomaly.hex" and certificate leaf[subject.OU] = "AP27Y5739T"'
+
+die() {
+  echo "hex: $*" >&2
+  exit 1
+}
+
+running_pids() {
+  ps -axww -o pid=,comm= | awk -v exe="$1" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if ($0 == exe) print pid }'
+}
+
+[ -d "$source" ] || die "the release contains no Hex.app"
+codesign --verify --deep --strict -R "$requirement" "$source" || die "Hex.app is not signed as anomaly.hex by the expected team, nothing was installed"
+
+rm -rf /Applications/.Hex.app.installing
+ditto "$source" "$staged"
+xattr -dr com.apple.quarantine "$staged" 2>/dev/null || true
+
+if [ -d "$target" ]; then
+  exe="$target/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$target/Contents/Info.plist")"
+  pids=$(running_pids "$exe")
+  if [ -n "$pids" ]; then
+    # shellcheck disable=SC2086
+    kill -TERM $pids 2>/dev/null || true
+    for _ in {1..30}; do
+      [ -n "$(running_pids "$exe")" ] || break
+      sleep 1
+    done
+    [ -z "$(running_pids "$exe")" ] || die "Hex did not quit, nothing was replaced"
+  fi
+  rm -rf /Applications/.Hex.app.previous
+  mv "$target" "$previous"
+fi
+if ! mv "$staged" "$target"; then
+  [ ! -d "$previous" ] || mv "$previous" "$target"
+  die "could not install Hex.app, the previous version was kept"
+fi
+
+# One copy only, so mise does not put a second `hex` on PATH.
+rm -rf /Applications/.Hex.app.previous "$source"
+open -g "$target" || echo "hex: installed, open it manually" >&2
