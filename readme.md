@@ -3,7 +3,7 @@
 Managed with [mise](https://mise.jdx.dev). Lives at `~/System/config`, next to `~/System/pi`, `~/System/vm` and `~/System/agents.md`, which `mac apply` clones on a new Mac.
 
 - `programs/<app>/` holds each app's files under plain names. `programs/mise/config.toml` declares where each one links into `~`, plus packages, tools, repos, macOS settings and hooks.
-- `bin/` is on PATH: `mac`, `hex`, `sync-voice-memos`.
+- `bin/` is on PATH: `mac`, `hex`, `hex-update`, `sync-voice-memos`.
 - `cli/` is the source of `mac`.
 
 ## New Mac
@@ -37,6 +37,7 @@ mac up [name...]     # upgrade everything or just these
 mac prune            # uninstall what the config does not declare
 mac doctor           # health check with fixes
 mac clean            # delete caches and prune podman
+mise run hex-update  # install or update Hex from its GitHub release, restarts Hex
 ```
 
 Every command takes `--dry-run` and `--json`. Run `mac <command> --help` for flags.

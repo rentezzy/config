@@ -45,6 +45,10 @@ python = "3.12"
 mr_boxington = true
 version = "stable"
 
+[tasks.hex-update]
+description = "Install or update Hex from its latest GitHub release"
+run = "~/System/config/bin/hex-update"
+
 [dotfiles]
 "~/.profile"                                     = "~/System/config/programs/shell/profile"
 "~/.zshenv"                                      = "~/System/config/programs/zsh/zshenv"
