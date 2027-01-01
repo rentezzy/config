@@ -78,6 +78,8 @@ version = "stable"
 "~/.config/spicetify/Extensions/hidePodcasts.js" = "~/System/config/programs/spicetify/extensions/hidePodcasts.js"
 "~/Library/Application Support/com.nuebling.mac-mouse-fix/config.plist" = { source = "~/System/config/programs/mac-mouse-fix/config.plist", mode = "copy", create_if_missing = true }
 "~/Library/LaunchAgents/local.spicetify-reapply.plist" = { source = "~/System/config/programs/spicetify/reapply.plist", mode = "copy" }
+"~/Library/Services/Send over Tailscale.workflow/Contents/Info.plist" = { source = "~/System/config/programs/tailscale/action/Info.plist", mode = "copy" }
+"~/Library/Services/Send over Tailscale.workflow/Contents/document.wflow" = { source = "~/System/config/programs/tailscale/action/document.wflow", mode = "copy" }
 
 [bootstrap.brew]
 adopt = true
