@@ -132,7 +132,6 @@ adopt = true
 "brew-cask:codex" = "latest"
 "brew-cask:claude-code@latest" = "latest"
 "brew-cask:antigravity-cli" = "latest"
-"brew-cask:grok-bot" = "latest"
 
 [bootstrap.repos]
 "~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
