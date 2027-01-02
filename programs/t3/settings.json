@@ -159,6 +159,7 @@
   "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
   "threadGroupsEnabled": true,
+  "captainsEnabled": true,
   "workflowsEnabled": true,
   "backgroundCompactionEnabled": true,
   "disabledAgentMcpServers": [
